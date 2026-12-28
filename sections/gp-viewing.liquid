@@ -1,3 +1,4 @@
+{%- assign lp_private_viewing = routes.root_url | append: '/pages/private-viewing' | replace: '//', '/' -%}
 <section class="gp-sec gp-view" data-gp-reveal>
   <div class="gp-wrap gp-view-in">
     <div class="gp-view-t">
@@ -5,7 +6,7 @@
       <h2 class="gp-h2 gp-h2-inv">{{ section.settings.heading }}</h2>
       <p class="gp-view-d">{{ section.settings.text }}</p>
       <div class="gp-hero-b">
-        <a class="gp-btn gp-btn-inv" href="{{ section.settings.url | default: '/pages/private-viewing' }}">{{ section.settings.button }}</a>
+        <a class="gp-btn gp-btn-inv" href="{{ section.settings.url | default: lp_private_viewing }}">{{ section.settings.button }}</a>
         {%- if settings.gp_whatsapp != blank -%}
           <a class="gp-btn gp-btn-ghost" href="https://wa.me/{{ settings.gp_whatsapp | remove: '+' | remove: ' ' }}?text={{ 'Hello GemsAura, I would like a private viewing.' | url_encode }}" target="_blank" rel="noopener">WhatsApp us</a>
         {%- endif -%}

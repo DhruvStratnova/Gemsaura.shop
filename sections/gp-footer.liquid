@@ -20,11 +20,11 @@
           {%- if m.links.size > 0 -%}
             {%- for l in m.links -%}<a href="{{ l.url }}">{{ l.title }}</a>{%- endfor -%}
           {%- else -%}
-            <a href="/pages/certificates">Certificates</a>
-            <a href="/pages/private-viewing">Private viewing</a>
-            <a href="/policies/shipping-policy">Delivery</a>
-            <a href="/policies/refund-policy">Returns</a>
-            <a href="/pages/contact">Contact</a>
+            <a href="{{ routes.root_url | append: '/pages/certificates' | replace: '//', '/' }}">Certificates</a>
+            <a href="{{ routes.root_url | append: '/pages/private-viewing' | replace: '//', '/' }}">Private viewing</a>
+            <a href="{{ routes.root_url | append: '/policies/shipping-policy' | replace: '//', '/' }}">Delivery</a>
+            <a href="{{ routes.root_url | append: '/policies/refund-policy' | replace: '//', '/' }}">Returns</a>
+            <a href="{{ routes.root_url | append: '/pages/contact' | replace: '//', '/' }}">Contact</a>
           {%- endif -%}
         </div>
         <div class="gp-ft-col gp-ft-news">

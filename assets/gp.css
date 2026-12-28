@@ -81,6 +81,7 @@ body.gp.gp-lock{ overflow:hidden; }
 .gp-dot{ display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--st); margin-inline-end:8px; vertical-align:1px; }
 
 /* Top bar + header */
+#shopify-section-gp-header{ display:contents; }
 .gp-bar{ background:var(--ink); color:#fff; text-align:center; font-size:12px; letter-spacing:.04em; padding:9px var(--gut); }
 .gp-hd{ position:sticky; top:0; z-index:40; background:rgba(251,250,247,.86); -webkit-backdrop-filter:saturate(1.4) blur(14px); backdrop-filter:saturate(1.4) blur(14px); border-bottom:1px solid transparent; transition:border-color .3s, background .3s; }
 .gp-hd.is-scrolled{ border-bottom-color:var(--line); }
@@ -381,18 +382,19 @@ body.gp.gp-lock{ overflow:hidden; }
 .gp-sticky-p{ font-size:13px; color:var(--ink-2); margin-top:2px; }
 .gp-sticky .gp-btn{ min-height:46px; padding:0 22px; }
 @media (min-width:1000px){ .gp-sticky{ display:none; } }
+.gp-zoom:focus{ outline:none; }
 .gp-zoom{ position:fixed; inset:0; z-index:95; background:rgba(251,250,247,.97); display:grid; place-items:center; padding:24px; }
 .gp-zoom img{ max-height:88vh; width:auto; box-shadow:0 30px 80px -30px rgba(0,0,0,.4); }
 .gp-zoom .gp-ib{ position:absolute; top:12px; inset-inline-end:12px; }
 
 /* Cart */
 .gp-lines{ display:grid; }
-.gp-line{ display:grid; grid-template-columns:84px 1fr auto; gap:14px; padding:18px 0; border-bottom:1px solid var(--line); align-items:start; }
+.gp-line{ display:grid; grid-template-columns:72px minmax(0,1fr) auto; gap:14px; padding:18px 0; border-bottom:1px solid var(--line); align-items:start; }
 .gp-line-m{ aspect-ratio:1; border-radius:var(--r-s); overflow:hidden; background:var(--paper-2); }
 .gp-line-m img{ width:100%; height:100%; object-fit:cover; }
 .gp-line-t{ font:500 18px/1.2 var(--serif); display:block; }
 .gp-line-v{ font-size:12.5px; color:var(--ink-3); margin-top:3px; }
-.gp-line-r{ display:flex; align-items:center; gap:14px; margin-top:10px; }
+.gp-line-r{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin-top:10px; }
 .gp-line-x{ font-size:12px; color:var(--ink-3); border-bottom:1px solid currentColor; }
 .gp-line-p{ font-size:14px; font-weight:500; white-space:nowrap; }
 .gp-qty{ display:inline-flex; align-items:center; border:1px solid var(--line-2); border-radius:99px; height:34px; }

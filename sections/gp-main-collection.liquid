@@ -53,7 +53,9 @@
       </label>
     </div>
 
-    {%- if collection.products.size > 0 -%}
+    {%- assign shown = 0 -%}
+    {%- for p in collection.products -%}{%- if settings.gp_gems_only == false or p.tags contains 'single-stone' -%}{%- assign shown = shown | plus: 1 -%}{%- endif -%}{%- endfor -%}
+    {%- if shown > 0 -%}
       <div class="gp-grid">
         {%- for p in collection.products -%}
           {%- if settings.gp_gems_only -%}{%- unless p.tags contains 'single-stone' -%}{%- continue -%}{%- endunless -%}{%- endif -%}

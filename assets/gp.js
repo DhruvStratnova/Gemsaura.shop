@@ -36,6 +36,7 @@
     d.hidden = false;
     requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add('is-open'); }); });
     document.body.classList.add('gp-lock');
+    $$('[data-gp-open="' + name + '"][aria-expanded]').forEach(function (b) { b.setAttribute('aria-expanded', 'true'); });
     if (name === 'cart') renderCart();
     setTimeout(function () {
       var f = name === 'search' ? $('[data-gp-q]', d) : $('button, a, input', d);
@@ -47,6 +48,7 @@
     if (!d || !d.classList.contains('is-open')) return;
     d.classList.remove('is-open');
     setTimeout(function () { if (!d.classList.contains('is-open')) d.hidden = true; }, 460);
+    $$('[data-gp-open="' + d.getAttribute('data-gp-drawer') + '"][aria-expanded]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
     if (!$('[data-gp-drawer].is-open')) document.body.classList.remove('gp-lock');
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
@@ -59,7 +61,7 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       var z = $('[data-gp-zoombox]:not([hidden])');
-      if (z) { z.hidden = true; return; }
+      if (z) { z.hidden = true; if (z._from) z._from.focus(); return; }
       $$('[data-gp-drawer].is-open').forEach(closeDrawer);
     }
     if (e.key === 'Tab') {
@@ -67,6 +69,7 @@
       if (!d) return;
       var f = $$('a[href], button:not([disabled]), input, select, textarea', d).filter(function (x) { return x.offsetParent !== null; });
       if (!f.length) return;
+      if (!d.contains(document.activeElement)) { e.preventDefault(); f[0].focus(); return; }
       if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
       else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
     }
@@ -104,7 +107,7 @@
       setCount(c.item_count);
       if (!c.item_count) {
         foot.hidden = true;
-        body.innerHTML = '<div class="gp-cart-empty"><p class="gp-h3">Your bag is empty</p><p>Every stone is one of one. Find yours.</p><a class="gp-btn" href="/collections/gemstones">Explore the stones</a></div>';
+        body.innerHTML = '<div class="gp-cart-empty"><p class="gp-h3">Your bag is empty</p><p>Every stone is one of one. Find yours.</p><a class="gp-btn" href="' + esc(G.all || '/collections/gemstones') + '">Explore the stones</a></div>';
         return;
       }
       body.innerHTML = '<ul class="gp-lines">' + c.items.map(function (it, i) {
@@ -120,7 +123,7 @@
       var st = $('[data-gp-subtotal]');
       if (st) st.textContent = money(c.total_price);
     }).catch(function () {
-      body.innerHTML = '<div class="gp-cart-empty"><p>We could not load your bag.</p><a class="gp-btn" href="/cart">Open bag</a></div>';
+      body.innerHTML = '<div class="gp-cart-empty"><p>We could not load your bag.</p><a class="gp-btn" href="' + esc(G.routes.cart || '/cart') + '">Open bag</a></div>';
     });
   }
   document.addEventListener('click', function (e) {
@@ -167,7 +170,7 @@
     var current = variants.filter(function (v) { return String(v.id) === vid.value; })[0] || variants[0];
     var fsets = $$('[data-gp-opt]', pdp);
 
-    var pick = function () {
+    var pick = function (e, init) {
       var sel = current ? current.options.slice() : [];
       fsets.forEach(function (fs) {
         var i = parseInt(fs.getAttribute('data-gp-opt'), 10);
@@ -176,8 +179,8 @@
       });
       var v = variants.filter(function (x) { return x.options.every(function (o, i) { return o === sel[i]; }); })[0];
       if (!v) {
-        var changed = null;
-        fsets.forEach(function (fs) { if (fs.contains(document.activeElement)) changed = parseInt(fs.getAttribute('data-gp-opt'), 10); });
+        var cfs = e && e.target && e.target.closest ? e.target.closest('[data-gp-opt]') : null;
+        var changed = cfs ? parseInt(cfs.getAttribute('data-gp-opt'), 10) : null;
         v = variants.filter(function (x) { return changed == null || x.options[changed] === sel[changed]; })[0];
         if (v) fsets.forEach(function (fs) {
           var i = parseInt(fs.getAttribute('data-gp-opt'), 10);
@@ -203,13 +206,13 @@
       [addB, add2].forEach(function (b) { if (b) b.disabled = !v.available; });
       if (addT) addT.textContent = v.available ? 'Add to bag' : 'Reserved';
       if (add2) add2.textContent = v.available ? 'Add to bag' : 'Reserved';
-      if (window.history.replaceState) {
+      if (!init && window.history.replaceState) {
         var u = new URL(window.location.href); u.searchParams.set('variant', v.id);
         window.history.replaceState({}, '', u.toString());
       }
     };
     fsets.forEach(function (fs) { fs.addEventListener('change', pick); });
-    if (fsets.length) pick();
+    if (fsets.length) pick(null, true);
     if (form) form.addEventListener('submit', function (e) { e.preventDefault(); addToCart(parseInt(vid.value, 10), addB); });
     if (add2) add2.addEventListener('click', function () { addToCart(parseInt(vid.value, 10), add2); });
 
@@ -222,7 +225,7 @@
         dots.forEach(function (d, k) { d.classList.toggle('is-on', k === i); });
       };
       thumbs.forEach(function (t, k) {
-        t.addEventListener('click', function () { track.scrollTo({ left: slides[k].offsetLeft - track.offsetLeft, behavior: 'smooth' }); setOn(k); });
+        t.addEventListener('click', function () { slides[k].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' }); setOn(k); });
       });
       var raf;
       track.addEventListener('scroll', function () {
@@ -243,18 +246,30 @@
     /* Certificate zoom */
     var zb = $('[data-gp-zoombox]');
     $$('[data-gp-zoom]').forEach(function (b) {
-      b.addEventListener('click', function () { $('img', zb).src = b.getAttribute('data-gp-zoom'); zb.hidden = false; });
+      b.addEventListener('click', function () { $('img', zb).src = b.getAttribute('data-gp-zoom'); zb.hidden = false; zb._from = b; var c = $('[data-gp-zclose]', zb); if (c) c.focus(); });
     });
-    if (zb) zb.addEventListener('click', function (e) { if (e.target === zb || e.target.closest('[data-gp-zclose]')) zb.hidden = true; });
+    if (zb) zb.addEventListener('click', function (e) { if (e.target === zb || e.target.closest('[data-gp-zclose]')) { zb.hidden = true; if (zb._from) zb._from.focus(); } });
   }
 
   /* Choose by stone */
   $$('[data-gp-stones]').forEach(function (sec) {
     var btns = $$('[data-gp-st]', sec), panels = $$('.gp-stp', sec);
+    var sel = function (i, focus) {
+      btns.forEach(function (x, k) { x.setAttribute('aria-selected', k === i ? 'true' : 'false'); x.tabIndex = k === i ? 0 : -1; });
+      panels.forEach(function (p, k) { p.hidden = k !== i; p.classList.toggle('is-on', k === i); });
+      if (focus) btns[i].focus();
+    };
     btns.forEach(function (b, i) {
-      b.addEventListener('click', function () {
-        btns.forEach(function (x, k) { x.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
-        panels.forEach(function (p, k) { p.hidden = k !== i; p.classList.toggle('is-on', k === i); });
+      b.tabIndex = i === 0 ? 0 : -1;
+      b.addEventListener('click', function () { sel(i); });
+      b.addEventListener('keydown', function (e) {
+        var rtl = document.documentElement.dir === 'rtl', n = btns.length, j = null;
+        if (e.key === 'ArrowRight') j = rtl ? i - 1 : i + 1;
+        else if (e.key === 'ArrowLeft') j = rtl ? i + 1 : i - 1;
+        else if (e.key === 'Home') j = 0;
+        else if (e.key === 'End') j = n - 1;
+        if (j === null) return;
+        e.preventDefault(); sel((j + n) % n, true);
       });
     });
   });
@@ -285,7 +300,7 @@
             if (!ps.length) { res.innerHTML = '<p class="gp-k">No stones match “' + esc(term) + '”</p>'; return; }
             res.innerHTML = '<p class="gp-k">Stones</p><div class="gp-sr-g">' + ps.map(function (p) {
               return '<a class="gp-card-a" href="' + esc(p.url) + '"><div class="gp-card-m">' + (p.image ? '<img src="' + esc(img(p.image, 400)) + '" alt="" loading="lazy">' : '') + '</div><div class="gp-card-b"><h3 class="gp-card-t">' + esc(p.title) + '</h3><p class="gp-card-p">' + money(Math.round(parseFloat(p.price) * 100)) + '</p></div></a>';
-            }).join('') + '</div><p style="margin-top:20px"><a class="gp-link" href="/search?type=product&q=' + encodeURIComponent(term) + '">See all results</a></p>';
+            }).join('') + '</div><p style="margin-top:20px"><a class="gp-link" href="' + esc(((G.root || '/') + '/search').replace('//', '/')) + '?type=product&q=' + encodeURIComponent(term) + '">See all results</a></p>';
           }).catch(function () {});
       }, 180);
     });

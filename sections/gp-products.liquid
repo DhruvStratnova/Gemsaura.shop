@@ -16,9 +16,11 @@
         {%- assign n = n | plus: 1 -%}
         {%- if n >= section.settings.limit -%}{%- break -%}{%- endif -%}
       {%- else -%}
+        {%- if request.design_mode -%}
         {%- for i in (1..4) -%}
           <article class="gp-card"><div class="gp-card-a"><div class="gp-card-m gp-ph">{{ 'product-1' | placeholder_svg_tag }}</div><div class="gp-card-b"><p class="gp-card-e">Premium AAA</p><h3 class="gp-card-t">Emerald, 5.39 ct</h3><p class="gp-card-s">Zambia · Cushion</p></div></div></article>
         {%- endfor -%}
+        {%- endif -%}
       {%- endfor -%}
     </div>
   </div>

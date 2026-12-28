@@ -46,10 +46,20 @@
 <section class="gp-pdp" style="{% render 'gp-stone', slug: slug, field: 'vars' %}" data-gp-pdp>
   <div class="gp-wrap gp-pdp-in">
     <div class="gp-gal" data-gp-gal>
+      {%- assign has_vid = false -%}
+      {%- for m in product.media -%}{%- if m.media_type == 'video' -%}{%- assign has_vid = true -%}{%- endif -%}{%- endfor -%}
+      {%- assign url_vid = false -%}
+      {%- if has_vid == false and g.video_url != blank -%}{%- assign url_vid = true -%}{%- endif -%}
       <div class="gp-gal-v" data-gp-gal-track>
+        {%- if url_vid -%}
+          <figure class="gp-gal-s">
+            <video class="gp-gal-vid" src="{{ g.video_url }}" autoplay muted loop playsinline preload="metadata"{% if product.featured_image %} poster="{{ product.featured_image | image_url: width: 1200 }}"{% endif %}></video>
+            <span class="gp-gal-tag">Video of this stone</span>
+          </figure>
+        {%- endif -%}
         {%- for m in product.media -%}
           {%- if cert and m.id == cert.id -%}{%- continue -%}{%- endif -%}
-          <figure class="gp-gal-s" data-i="{{ forloop.index0 }}">
+          <figure class="gp-gal-s">
             {%- case m.media_type -%}
               {%- when 'video' -%}
                 {{ m | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, image_size: '1400x', class: 'gp-gal-vid' }}
@@ -58,25 +68,31 @@
                 {{ m | external_video_tag }}
               {%- else -%}
                 {%- if forloop.first -%}{%- assign lz = 'eager' -%}{%- else -%}{%- assign lz = 'lazy' -%}{%- endif -%}
-                {{ m.preview_image | image_url: width: 1600 | image_tag: widths: '600,900,1200,1600', sizes: '(min-width: 1000px) 55vw, 100vw', loading: lz, alt: m.alt | default: product.title }}
+                {%- assign malt = m.alt | default: product.title -%}
+                {{ m.preview_image | image_url: width: 1600 | image_tag: widths: '600,900,1200,1600', sizes: '(min-width: 1000px) 55vw, 100vw', loading: lz, alt: malt }}
             {%- endcase -%}
           </figure>
         {%- else -%}
           <figure class="gp-gal-s gp-ph">{{ 'product-1' | placeholder_svg_tag }}</figure>
         {%- endfor -%}
       </div>
-      {%- if product.media.size > 1 -%}
+      {%- assign nmedia = product.media.size -%}{%- if cert -%}{%- assign nmedia = nmedia | minus: 1 -%}{%- endif -%}
+      {%- if nmedia > 1 or url_vid -%}
         <div class="gp-gal-th" role="tablist" aria-label="Media">
+          {%- if url_vid -%}
+            <button type="button" class="gp-gal-t is-on" data-gp-go aria-label="Video">{{ product.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}<span class="gp-play" aria-hidden="true"></span></button>
+          {%- endif -%}
           {%- for m in product.media -%}
             {%- if cert and m.id == cert.id -%}{%- continue -%}{%- endif -%}
-            <button type="button" class="gp-gal-t{% if forloop.first %} is-on{% endif %}" data-gp-go="{{ forloop.index0 }}" aria-label="Media {{ forloop.index }}">
+            <button type="button" class="gp-gal-t{% if forloop.first and url_vid == false %} is-on{% endif %}" data-gp-go aria-label="Media {{ forloop.index }}">
               {{ m.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
               {%- if m.media_type == 'video' -%}<span class="gp-play" aria-hidden="true"></span>{%- endif -%}
             </button>
           {%- endfor -%}
         </div>
         <div class="gp-gal-dots" aria-hidden="true">
-          {%- for m in product.media -%}{%- if cert and m.id == cert.id -%}{%- continue -%}{%- endif -%}<i{% if forloop.first %} class="is-on"{% endif %}></i>{%- endfor -%}
+          {%- if url_vid -%}<i class="is-on"></i>{%- endif -%}
+          {%- for m in product.media -%}{%- if cert and m.id == cert.id -%}{%- continue -%}{%- endif -%}<i{% if forloop.first and url_vid == false %} class="is-on"{% endif %}></i>{%- endfor -%}
         </div>
       {%- endif -%}
     </div>
@@ -157,7 +173,7 @@
         {%- endif -%}
         <div>
           <p class="gp-cert-t">Lab report included</p>
-          <p class="gp-cert-d">Your stone ships with its own report showing identity, weight and size.{% if cert %} Tap to see a sample.{% endif %} <a href="/pages/certificates">How we certify</a></p>
+          <p class="gp-cert-d">Your stone ships with its own report showing identity, weight and size.{% if cert %} Tap to see a sample.{% endif %} <a href="{{ routes.root_url | append: '/pages/certificates' | replace: '//', '/' }}">How we certify</a></p>
         </div>
       </div>
 
@@ -204,7 +220,7 @@
   <script type="application/json" data-gp-variants>{{ product.variants | json }}</script>
 </section>
 
-<div class="gp-zoom" data-gp-zoombox hidden><button class="gp-ib" type="button" data-gp-zclose aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><img alt="Sample lab report" width="1200" height="1600"></div>
+<div class="gp-zoom" data-gp-zoombox role="dialog" aria-modal="true" aria-label="Sample lab report" tabindex="-1" hidden><button class="gp-ib" type="button" data-gp-zclose aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><img alt="Sample lab report" width="1200" height="1600"></div>
 
 <script type="application/ld+json">
 {

@@ -8,7 +8,7 @@
 <header class="gp-hd" data-gp-header>
   <div class="gp-hd-in">
     <div class="gp-hd-l">
-      <button class="gp-ib gp-hd-menu" type="button" data-gp-open="menu" aria-label="Menu">
+      <button class="gp-ib gp-hd-menu" type="button" data-gp-open="menu" aria-label="Menu" aria-controls="gp-menu" aria-expanded="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
       </button>
       <nav class="gp-nav" aria-label="Primary">
@@ -36,8 +36,8 @@
                 <p class="gp-k">Set it your way</p>
                 <a href="{{ routes.collections_url }}/{{ section.settings.all_handle }}">All stones</a>
                 <a href="{{ routes.collections_url }}/{{ section.settings.all_handle }}/grade-aaa">Premium AAA only</a>
-                <a href="/pages/certificates">How we certify</a>
-                <a href="/pages/private-viewing">Book a private viewing</a>
+                <a href="{{ routes.root_url | append: '/pages/certificates' | replace: '//', '/' }}">How we certify</a>
+                <a href="{{ routes.root_url | append: '/pages/private-viewing' | replace: '//', '/' }}">Book a private viewing</a>
               </div>
             </div>
           </div>
@@ -47,8 +47,8 @@
             <div class="gp-nav-i"><a class="gp-nav-a" href="{{ l.url }}"{% if l.active %} aria-current="page"{% endif %}>{{ l.title }}</a></div>
           {%- endfor -%}
         {%- else -%}
-          <div class="gp-nav-i"><a class="gp-nav-a" href="/pages/certificates">Certificates</a></div>
-          <div class="gp-nav-i"><a class="gp-nav-a" href="/pages/private-viewing">Private viewing</a></div>
+          <div class="gp-nav-i"><a class="gp-nav-a" href="{{ routes.root_url | append: '/pages/certificates' | replace: '//', '/' }}">Certificates</a></div>
+          <div class="gp-nav-i"><a class="gp-nav-a" href="{{ routes.root_url | append: '/pages/private-viewing' | replace: '//', '/' }}">Private viewing</a></div>
         {%- endif -%}
       </nav>
     </div>
@@ -111,8 +111,8 @@
         {%- if nav.links.size > 0 -%}
           {%- for l in nav.links -%}<a href="{{ l.url }}">{{ l.title }}</a>{%- endfor -%}
         {%- else -%}
-          <a href="/pages/certificates">Certificates</a>
-          <a href="/pages/private-viewing">Private viewing</a>
+          <a href="{{ routes.root_url | append: '/pages/certificates' | replace: '//', '/' }}">Certificates</a>
+          <a href="{{ routes.root_url | append: '/pages/private-viewing' | replace: '//', '/' }}">Private viewing</a>
         {%- endif -%}
         {%- if shop.customer_accounts_enabled -%}<a href="{{ routes.account_url }}">Account</a>{%- endif -%}
       </div>
