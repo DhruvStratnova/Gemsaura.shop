@@ -1,0 +1,75 @@
+{%- comment -%} Product card. Params: product, eager (bool) {%- endcomment -%}
+{%- liquid
+  assign slug = ''
+  assign grade = ''
+  for t in product.tags
+    assign tl = t | downcase
+    if tl contains 'stone-'
+      assign f = tl | slice: 0, 6
+      if f == 'stone-'
+        assign slug = tl | remove_first: 'stone-'
+      endif
+    endif
+    if tl contains 'grade-'
+      assign f = tl | slice: 0, 6
+      if f == 'grade-'
+        assign grade = tl | remove_first: 'grade-'
+      endif
+    endif
+  endfor
+  case grade
+    when 'aaa'
+      assign glabel = 'Premium AAA'
+    when 'aa'
+      assign glabel = 'Premium AA'
+    when 'premium'
+      assign glabel = 'Premium'
+    when 'medium'
+      assign glabel = 'Classic'
+    else
+      assign glabel = ''
+  endcase
+  assign lz = 'lazy'
+  if eager
+    assign lz = 'eager'
+  endif
+  assign carat = product.metafields.gem.carat.value
+  assign origin = product.metafields.gem.origin.value
+  assign shape = product.metafields.gem.shape.value
+  assign img2 = product.media[1].preview_image
+  if product.media[1].media_type == 'video'
+    assign img2 = product.media[2].preview_image
+  endif
+-%}
+<article class="gp-card" style="{% render 'gp-stone', slug: slug, field: 'vars' %}">
+  <a class="gp-card-a" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+    <div class="gp-card-m">
+      {%- if product.featured_image -%}
+        {{ product.featured_image | image_url: width: 900 | image_tag: widths: '360,540,720,900', sizes: '(min-width: 1100px) 25vw, (min-width: 750px) 33vw, 50vw', loading: lz, class: 'gp-card-i1', alt: product.featured_image.alt | default: product.title }}
+        {%- if img2 -%}
+          {{ img2 | image_url: width: 900 | image_tag: widths: '360,540,720,900', sizes: '(min-width: 1100px) 25vw, (min-width: 750px) 33vw, 50vw', loading: 'lazy', class: 'gp-card-i2', alt: '' }}
+        {%- endif -%}
+      {%- else -%}
+        <div class="gp-ph">{{ 'product-1' | placeholder_svg_tag }}</div>
+      {%- endif -%}
+      {%- unless product.available -%}<span class="gp-card-flag">Reserved</span>{%- endunless -%}
+    </div>
+    <div class="gp-card-b">
+      <p class="gp-card-e"><span class="gp-dot" aria-hidden="true"></span>{% if glabel != '' %}{{ glabel }}{% else %}{{ product.type | default: 'Gemstone' }}{% endif %}</p>
+      <h3 class="gp-card-t">
+        {%- if carat and slug != '' -%}
+          {% render 'gp-stone', slug: slug, field: 'name' %}, {{ carat }} ct
+        {%- else -%}
+          {{ product.title | split: '|' | first | strip }}
+        {%- endif -%}
+      </h3>
+      {%- if origin or shape -%}
+        <p class="gp-card-s">{{ origin }}{% if origin and shape %} · {% endif %}{{ shape }}</p>
+      {%- endif -%}
+      <p class="gp-card-p">
+        {%- if product.price_varies -%}<span class="gp-from">From</span> {% endif -%}
+        {{ product.price_min | money }}
+      </p>
+    </div>
+  </a>
+</article>

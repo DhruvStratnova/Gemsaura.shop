@@ -1,0 +1,38 @@
+<section class="gp-sec gp-promise" data-gp-reveal>
+  <div class="gp-wrap">
+    <div class="gp-sec-h">
+      <p class="gp-k">{{ section.settings.eyebrow }}</p>
+      <h2 class="gp-h2">{{ section.settings.heading }}</h2>
+    </div>
+    <ol class="gp-pr-l">
+      {%- for b in section.blocks -%}
+        <li class="gp-pr-i" {{ b.shopify_attributes }}>
+          <span class="gp-pr-n">{{ forloop.index | prepend: '0' }}</span>
+          <h3 class="gp-pr-t">{{ b.settings.title }}</h3>
+          <p class="gp-pr-d">{{ b.settings.text }}</p>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "GP promise",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The GemsAura promise" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Nothing hidden. Every stone shown." }
+  ],
+  "blocks": [
+    { "type": "item", "name": "Item", "settings": [
+      { "type": "text", "id": "title", "label": "Title" },
+      { "type": "textarea", "id": "text", "label": "Text" }
+    ] }
+  ],
+  "presets": [{ "name": "GP promise", "blocks": [
+    { "type": "item", "settings": { "title": "Filmed", "text": "Front, back and video of the exact stone. What you see is what you receive." } },
+    { "type": "item", "settings": { "title": "Certified", "text": "A lab report travels with every stone, carrying its weight, size and identity." } },
+    { "type": "item", "settings": { "title": "Natural", "text": "Natural stones only. Origin and grade stated on every listing." } },
+    { "type": "item", "settings": { "title": "Delivered", "text": "Insured, tracked delivery across the UAE, packed in a GemsAura case." } }
+  ] }]
+}
+{% endschema %}

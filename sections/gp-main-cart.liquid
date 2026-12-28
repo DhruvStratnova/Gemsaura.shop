@@ -1,0 +1,39 @@
+<section class="gp-sec gp-cartp">
+  <div class="gp-wrap gp-narrow">
+    <h1 class="gp-h1">Your bag</h1>
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post" class="gp-cartp-f">
+        <ul class="gp-lines">
+          {%- for item in cart.items -%}
+            <li class="gp-line">
+              <a class="gp-line-m" href="{{ item.url }}">{%- if item.image -%}{{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: item.product.title }}{%- endif -%}</a>
+              <div class="gp-line-b">
+                <a class="gp-line-t" href="{{ item.url }}">{{ item.product.title }}</a>
+                {%- unless item.product.has_only_default_variant -%}<p class="gp-line-v">{{ item.variant.title }}</p>{%- endunless -%}
+                <div class="gp-line-r">
+                  <label class="gp-qty"><span class="gp-vh">Quantity</span><input type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric"></label>
+                  <a class="gp-line-x" href="{{ item.url_to_remove }}">Remove</a>
+                </div>
+              </div>
+              <p class="gp-line-p">{{ item.final_line_price | money }}</p>
+            </li>
+          {%- endfor -%}
+        </ul>
+        <div class="gp-cartp-s">
+          <div class="gp-cart-sum"><span>Subtotal</span><strong>{{ cart.total_price | money }}</strong></div>
+          <p class="gp-cart-note">Insured delivery across the UAE. Lab report included with every stone.</p>
+          <label class="gp-note"><span class="gp-k">Note for us</span><textarea name="note" rows="2" placeholder="Ring size, gift message, anything else">{{ cart.note }}</textarea></label>
+          <button type="submit" name="checkout" class="gp-btn gp-btn-w">Checkout</button>
+          <button type="submit" name="update" class="gp-link gp-cartp-u">Update bag</button>
+        </div>
+      </form>
+    {%- else -%}
+      <div class="gp-empty">
+        <p class="gp-h3">Your bag is empty</p>
+        <p>Every stone is one of one. Find yours.</p>
+        <a class="gp-btn" href="{{ routes.collections_url }}/{{ settings.gp_all_handle | default: 'gemstones' }}">Explore the stones</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}{ "name": "GP cart" }{% endschema %}

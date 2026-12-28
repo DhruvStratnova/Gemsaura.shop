@@ -1,0 +1,56 @@
+{%- assign stones = section.settings.stones | split: ',' -%}
+<section class="gp-sec gp-stones" data-gp-stones data-gp-reveal>
+  <div class="gp-wrap">
+    <div class="gp-sec-h">
+      <p class="gp-k">{{ section.settings.eyebrow }}</p>
+      <h2 class="gp-h2">{{ section.settings.heading }}</h2>
+    </div>
+    <div class="gp-st-row" role="tablist" aria-label="Stones">
+      {%- for s in stones -%}
+        {%- assign s = s | strip -%}
+        <button class="gp-st-b" type="button" role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="gp-stp-{{ s }}" data-gp-st="{{ forloop.index0 }}" style="{% render 'gp-stone', slug: s, field: 'vars' %}">
+          <span class="gp-sw gp-sw-l" aria-hidden="true"></span>
+          <span class="gp-st-n">{% render 'gp-stone', slug: s, field: 'name' %}</span>
+          <span class="gp-st-ar" lang="ar">{% render 'gp-stone', slug: s, field: 'ar' %}</span>
+        </button>
+      {%- endfor -%}
+    </div>
+    <div class="gp-st-panels">
+      {%- for s in stones -%}
+        {%- assign s = s | strip -%}
+        {%- assign c = collections[s] -%}
+        {%- assign fp = c.products.first -%}
+        <div class="gp-stp{% if forloop.first %} is-on{% endif %}" id="gp-stp-{{ s }}" role="tabpanel" style="{% render 'gp-stone', slug: s, field: 'vars' %}"{% unless forloop.first %} hidden{% endunless %}>
+          <div class="gp-stp-t">
+            <p class="gp-stp-ar" lang="ar">{% render 'gp-stone', slug: s, field: 'ar' %}</p>
+            <h3 class="gp-stp-n">{% render 'gp-stone', slug: s, field: 'name' %}</h3>
+            <p class="gp-stp-w">{% render 'gp-stone', slug: s, field: 'words' %}</p>
+            <a class="gp-btn" href="{{ routes.collections_url }}/{{ s }}">
+              {%- if c.products_count > 0 -%}See {{ c.products_count }} stones{%- else -%}See the stones{%- endif -%}
+            </a>
+          </div>
+          <div class="gp-stp-m">
+            {%- if c.image -%}
+              {{ c.image | image_url: width: 1200 | image_tag: widths: '500,800,1200', sizes: '(min-width: 900px) 50vw, 100vw', loading: 'lazy' }}
+            {%- elsif fp.featured_image -%}
+              {{ fp.featured_image | image_url: width: 1200 | image_tag: widths: '500,800,1200', sizes: '(min-width: 900px) 50vw, 100vw', loading: 'lazy', alt: fp.title }}
+            {%- else -%}
+              <div class="gp-stp-gem" aria-hidden="true"><svg viewBox="0 0 120 120"><path d="M30 44 46 26h28l16 18-30 50z"/><path d="M30 44h60M46 26l14 18 14-18M60 44v50"/></svg></div>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "GP choose by stone",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The stones" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Choose by stone" },
+    { "type": "text", "id": "stones", "label": "Stone collection handles, comma separated", "default": "emerald,blue-sapphire,yellow-sapphire,ruby,white-sapphire,cat-s-eye,red-coral,opal,pearl,pitambar" }
+  ],
+  "presets": [{ "name": "GP choose by stone" }]
+}
+{% endschema %}

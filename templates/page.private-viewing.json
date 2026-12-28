@@ -1,0 +1,54 @@
+{
+  "layout": "gp",
+  "sections": {
+    "main": {
+      "type": "gp-info-page",
+      "settings": {
+        "eyebrow": "Private viewing",
+        "heading": "See it live before you buy",
+        "lede": "A gem specialist shows you the stone on a video call, in daylight, side by side with others. No pressure, no obligation.",
+        "button": "Choose stones to view",
+        "wa_text": "Hello GemsAura, I would like to book a private viewing."
+      },
+      "blocks": {
+        "v1": {
+          "type": "step",
+          "settings": {
+            "title": "Pick up to three stones",
+            "text": "<p>Send us the listings you like, or tell us the stone, size and budget you have in mind.</p>"
+          }
+        },
+        "v2": {
+          "type": "step",
+          "settings": {
+            "title": "Choose a time",
+            "text": "<p>We set up a WhatsApp video call at a time that suits you.</p>"
+          }
+        },
+        "v3": {
+          "type": "step",
+          "settings": {
+            "title": "See every angle",
+            "text": "<p>We show each stone in daylight and under light, next to the others, so you can compare.</p>"
+          }
+        },
+        "v4": {
+          "type": "step",
+          "settings": {
+            "title": "Reserve the one you love",
+            "text": "<p>Decide on the call or later, in your own time.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,44 @@
+<div class="gp-dr gp-dr-r" id="gp-cart" data-gp-drawer="cart" hidden>
+  <div class="gp-dr-s" data-gp-close></div>
+  <div class="gp-dr-p" role="dialog" aria-modal="true" aria-label="Your bag">
+    <div class="gp-dr-h">
+      <p class="gp-dr-t">Your bag <span data-gp-count-t></span></p>
+      <button class="gp-ib" type="button" data-gp-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="gp-dr-b" data-gp-cart-body>
+      <div class="gp-cart-load" aria-hidden="true"><span></span><span></span></div>
+    </div>
+    <div class="gp-dr-f" data-gp-cart-foot hidden>
+      <div class="gp-cart-sum"><span>Subtotal</span><strong data-gp-subtotal></strong></div>
+      <p class="gp-cart-note">Insured delivery across the UAE. Lab report included with every stone.</p>
+      <form action="{{ routes.cart_url }}" method="post">
+        <button type="submit" name="checkout" class="gp-btn gp-btn-w">Checkout</button>
+      </form>
+      <a class="gp-cart-view" href="{{ routes.cart_url }}">View bag</a>
+    </div>
+  </div>
+</div>
+
+<div class="gp-sr" id="gp-search" data-gp-drawer="search" hidden>
+  <div class="gp-dr-s" data-gp-close></div>
+  <div class="gp-sr-p" role="dialog" aria-modal="true" aria-label="Search">
+    <form class="gp-sr-f" action="{{ routes.search_url }}" method="get" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input type="hidden" name="type" value="product">
+      <label class="gp-vh" for="gp-q">Search stones</label>
+      <input id="gp-q" type="search" name="q" placeholder="Search emerald, 5 ct, Zambia" autocomplete="off" data-gp-q>
+      <button class="gp-ib" type="button" data-gp-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </form>
+    <div class="gp-sr-r" data-gp-results>
+      <p class="gp-k">Popular</p>
+      <div class="gp-chips">
+        <a class="gp-chip" href="{{ routes.collections_url }}/emerald">Emerald</a>
+        <a class="gp-chip" href="{{ routes.collections_url }}/blue-sapphire">Blue Sapphire</a>
+        <a class="gp-chip" href="{{ routes.collections_url }}/yellow-sapphire">Yellow Sapphire</a>
+        <a class="gp-chip" href="{{ routes.collections_url }}/ruby">Ruby</a>
+        <a class="gp-chip" href="{{ routes.collections_url }}/opal">Opal</a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="gp-toast" data-gp-toast role="status" aria-live="polite"></div>

@@ -1,0 +1,88 @@
+{%- liquid
+  assign slug = collection.handle
+  assign sname = ''
+  capture sname
+    render 'gp-stone', slug: slug, field: 'name'
+  endcapture
+  assign is_stone = true
+  if sname == 'Gemstone'
+    assign is_stone = false
+  endif
+  assign base = collection.url
+  assign grades = 'aaa:Premium AAA,aa:Premium AA,premium:Premium,medium:Classic' | split: ','
+-%}
+<section class="gp-col" style="{% render 'gp-stone', slug: slug, field: 'vars' %}">
+  <header class="gp-col-h">
+    <div class="gp-wrap gp-col-h-in">
+      <nav class="gp-crumb" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span><a href="{{ routes.collections_url }}/{{ settings.gp_all_handle | default: 'gemstones' }}">Stones</a></nav>
+      {%- if is_stone -%}<p class="gp-col-ar" lang="ar">{% render 'gp-stone', slug: slug, field: 'ar' %}</p>{%- endif -%}
+      <h1 class="gp-col-t">{{ collection.title }}</h1>
+      {%- if is_stone -%}
+        <p class="gp-col-w">{% render 'gp-stone', slug: slug, field: 'words' %}</p>
+      {%- elsif collection.description != blank -%}
+        <div class="gp-col-d">{{ collection.description }}</div>
+      {%- endif -%}
+      <p class="gp-col-c">{{ collection.products_count }} {% if collection.products_count == 1 %}stone{% else %}stones{% endif %}, each filmed and certified</p>
+    </div>
+  </header>
+
+  {%- paginate collection.products by section.settings.per_page -%}
+  <div class="gp-wrap">
+    <div class="gp-tb" data-gp-sticky>
+      <div class="gp-chips gp-tb-chips" role="list">
+        <a class="gp-chip{% if current_tags == blank %} is-on{% endif %}" href="{{ base }}{% if collection.sort_by != collection.default_sort_by %}?sort_by={{ collection.sort_by }}{% endif %}" role="listitem">All</a>
+        {%- for g in grades -%}
+          {%- assign gk = g | split: ':' | first -%}
+          {%- assign gl = g | split: ':' | last -%}
+          {%- assign tag = 'grade-' | append: gk -%}
+          {%- if collection.all_tags contains tag -%}
+            <a class="gp-chip{% if current_tags contains tag %} is-on{% endif %}" href="{{ base }}/{{ tag }}{% if collection.sort_by != collection.default_sort_by %}?sort_by={{ collection.sort_by }}{% endif %}" role="listitem">{{ gl }}</a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      <label class="gp-sort">
+        <span class="gp-vh">Sort</span>
+        <select data-gp-sort>
+          {%- assign sorts = 'manual:Featured,price-ascending:Price, low to high,price-descending:Price, high to low,created-descending:Newest' | split: ',' -%}
+          {%- for o in sorts -%}
+            {%- assign ok = o | split: ':' | first -%}
+            <option value="{{ ok }}"{% if collection.sort_by == ok or collection.sort_by == blank and forloop.first %} selected{% endif %}>{{ o | split: ':' | last }}</option>
+          {%- endfor -%}
+        </select>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+      </label>
+    </div>
+
+    {%- if collection.products.size > 0 -%}
+      <div class="gp-grid">
+        {%- for p in collection.products -%}
+          {%- if settings.gp_gems_only -%}{%- unless p.tags contains 'single-stone' -%}{%- continue -%}{%- endunless -%}{%- endif -%}
+          {%- if forloop.index <= 4 -%}{%- assign e = true -%}{%- else -%}{%- assign e = false -%}{%- endif -%}
+          {%- render 'gp-card', product: p, eager: e -%}
+        {%- endfor -%}
+      </div>
+      {%- if paginate.pages > 1 -%}
+        <nav class="gp-pag" aria-label="Pagination">
+          {%- if paginate.previous -%}<a class="gp-pag-a" href="{{ paginate.previous.url }}" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></a>{%- endif -%}
+          <span class="gp-pag-n">Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+          {%- if paginate.next -%}<a class="gp-pag-a" href="{{ paginate.next.url }}" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></a>{%- endif -%}
+        </nav>
+      {%- endif -%}
+    {%- else -%}
+      <div class="gp-empty">
+        <p class="gp-h3">No stones here yet</p>
+        <p>New stones are filmed every week. See everything we have now.</p>
+        <a class="gp-btn" href="{{ routes.collections_url }}/{{ settings.gp_all_handle | default: 'gemstones' }}">All stones</a>
+      </div>
+    {%- endif -%}
+  </div>
+  {%- endpaginate -%}
+</section>
+{% schema %}
+{
+  "name": "GP collection",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Stones per page", "min": 12, "max": 48, "step": 4, "default": 24 }
+  ]
+}
+{% endschema %}

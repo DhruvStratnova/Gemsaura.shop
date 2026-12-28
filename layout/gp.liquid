@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" dir="{% if request.locale.iso_code == 'ar' %}rtl{% else %}ltr{% endif %}" class="gp-html">
+  <head>
+    {%- render 'meta-tags' -%}
+    <link rel="canonical" href="{{ canonical_url }}">
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+    {%- endif -%}
+    {%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Kufi+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+    {%- assign gp_body = settings.type_body_font -%}
+    <style>
+      {{ gp_body | font_face: font_display: 'swap' }}
+      {{ gp_body | font_modify: 'weight', '500' | font_face: font_display: 'swap' }}
+      {{ gp_body | font_modify: 'weight', '600' | font_face: font_display: 'swap' }}
+      :root{ --gp-sans: {{ gp_body.family }}, {{ gp_body.fallback_families }}; }
+    </style>
+    {{ 'gp.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'gp.js' | asset_url }}" defer></script>
+    <script>
+      window.GP = {
+        money: {{ shop.money_format | json }},
+        routes: { cart: {{ routes.cart_url | json }}, add: {{ routes.cart_add_url | json }}, change: {{ routes.cart_change_url | json }}, search: {{ routes.predictive_search_url | json }} },
+        wa: {{ settings.gp_whatsapp | default: '' | json }}
+      };
+    </script>
+    {{ content_for_header }}
+  </head>
+
+  <body class="gp gp-t-{{ template.name }}{% if template.suffix %} gp-t-{{ template.name }}-{{ template.suffix }}{% endif %}">
+    <a class="gp-skip" href="#gp-main">Skip to content</a>
+    {% section 'gp-header' %}
+    <main id="gp-main" class="gp-main" role="main">
+      {{ content_for_layout }}
+    </main>
+    {% section 'gp-footer' %}
+    {% render 'gp-drawers' %}
+  </body>
+</html>

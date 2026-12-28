@@ -1,0 +1,36 @@
+<section class="gp-sec gp-search">
+  <div class="gp-wrap">
+    <div class="gp-sec-h">
+      <p class="gp-k">Search</p>
+      <h1 class="gp-h1">{% if search.performed %}{{ search.results_count }} {% if search.results_count == 1 %}result{% else %}results{% endif %} for “{{ search.terms | escape }}”{% else %}Find a stone{% endif %}</h1>
+      <form class="gp-sr-f gp-sr-f-page" action="{{ routes.search_url }}" method="get" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input type="hidden" name="type" value="product">
+        <label class="gp-vh" for="gp-q2">Search</label>
+        <input id="gp-q2" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search emerald, 5 ct, Zambia">
+      </form>
+    </div>
+    {%- paginate search.results by 24 -%}
+      {%- if search.performed and search.results_count > 0 -%}
+        <div class="gp-grid">
+          {%- for r in search.results -%}
+            {%- if r.object_type == 'product' -%}
+              {%- if settings.gp_gems_only -%}{%- unless r.tags contains 'single-stone' -%}{%- continue -%}{%- endunless -%}{%- endif -%}
+              {%- render 'gp-card', product: r -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        {%- if paginate.pages > 1 -%}
+          <nav class="gp-pag" aria-label="Pagination">
+            {%- if paginate.previous -%}<a class="gp-pag-a" href="{{ paginate.previous.url }}" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></a>{%- endif -%}
+            <span class="gp-pag-n">Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+            {%- if paginate.next -%}<a class="gp-pag-a" href="{{ paginate.next.url }}" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></a>{%- endif -%}
+          </nav>
+        {%- endif -%}
+      {%- elsif search.performed -%}
+        <div class="gp-empty"><p class="gp-h3">No stones match that</p><p>Try a stone name, a carat weight or an origin.</p><a class="gp-btn" href="{{ routes.collections_url }}/{{ settings.gp_all_handle | default: 'gemstones' }}">All stones</a></div>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+{% schema %}{ "name": "GP search" }{% endschema %}

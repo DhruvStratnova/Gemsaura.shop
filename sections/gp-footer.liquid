@@ -1,0 +1,62 @@
+{%- assign stones = 'emerald,blue-sapphire,yellow-sapphire,ruby,white-sapphire,cat-s-eye,red-coral,opal,pearl,pitambar' | split: ',' -%}
+<footer class="gp-ft">
+  <div class="gp-wrap">
+    <div class="gp-ft-top">
+      <div class="gp-ft-brand">
+        <img class="gp-ft-logo" src="{{ 'ga-logo-white.png' | asset_url }}" alt="{{ shop.name }}" width="180" height="34" loading="lazy">
+        <p class="gp-ft-line">{{ section.settings.line }}</p>
+        {%- if settings.gp_whatsapp != blank -%}
+          <a class="gp-btn gp-btn-inv" href="https://wa.me/{{ settings.gp_whatsapp | remove: '+' | remove: ' ' }}" target="_blank" rel="noopener">Talk to a gem specialist</a>
+        {%- endif -%}
+      </div>
+      <div class="gp-ft-cols">
+        <div class="gp-ft-col">
+          <p class="gp-k">Stones</p>
+          {%- for s in stones -%}<a href="{{ routes.collections_url }}/{{ s }}">{% render 'gp-stone', slug: s, field: 'name' %}</a>{%- endfor -%}
+        </div>
+        <div class="gp-ft-col">
+          <p class="gp-k">Service</p>
+          {%- assign m = linklists[section.settings.menu] -%}
+          {%- if m.links.size > 0 -%}
+            {%- for l in m.links -%}<a href="{{ l.url }}">{{ l.title }}</a>{%- endfor -%}
+          {%- else -%}
+            <a href="/pages/certificates">Certificates</a>
+            <a href="/pages/private-viewing">Private viewing</a>
+            <a href="/policies/shipping-policy">Delivery</a>
+            <a href="/policies/refund-policy">Returns</a>
+            <a href="/pages/contact">Contact</a>
+          {%- endif -%}
+        </div>
+        <div class="gp-ft-col gp-ft-news">
+          <p class="gp-k">New stones, first</p>
+          <p class="gp-ft-small">One email when a rare stone is filmed. Nothing else.</p>
+          {%- form 'customer', class: 'gp-news' -%}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            {%- if form.posted_successfully? -%}
+              <p class="gp-ft-small">Thank you. You are on the list.</p>
+            {%- else -%}
+              <label class="gp-vh" for="gp-news-e">Email</label>
+              <input id="gp-news-e" type="email" name="contact[email]" placeholder="Email address" autocomplete="email" required>
+              <button type="submit" class="gp-news-b" aria-label="Subscribe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            {%- endif -%}
+          {%- endform -%}
+        </div>
+      </div>
+    </div>
+    <div class="gp-ft-bot">
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }} · United Arab Emirates</p>
+      <div class="gp-ft-pol">
+        {%- for p in shop.policies -%}<a href="{{ p.url }}">{{ p.title }}</a>{%- endfor -%}
+      </div>
+    </div>
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "GP footer",
+  "settings": [
+    { "type": "text", "id": "line", "label": "Brand line", "default": "Natural gemstones, each filmed and certified. You see the exact stone you will wear." },
+    { "type": "link_list", "id": "menu", "label": "Service links" }
+  ]
+}
+{% endschema %}

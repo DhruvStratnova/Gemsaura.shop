@@ -1,0 +1,37 @@
+{%- assign c = section.settings.collection -%}
+<section class="gp-sec gp-rail" data-gp-reveal>
+  <div class="gp-wrap">
+    <div class="gp-sec-h gp-sec-h-row">
+      <div>
+        <p class="gp-k">{{ section.settings.eyebrow }}</p>
+        <h2 class="gp-h2">{{ section.settings.heading }}</h2>
+      </div>
+      {%- if c -%}<a class="gp-link" href="{{ c.url }}">View all</a>{%- endif -%}
+    </div>
+    <div class="gp-rail-t" data-gp-rail>
+      {%- assign n = 0 -%}
+      {%- for p in c.products -%}
+        {%- if settings.gp_gems_only -%}{%- unless p.tags contains 'single-stone' -%}{%- continue -%}{%- endunless -%}{%- endif -%}
+        {%- render 'gp-card', product: p -%}
+        {%- assign n = n | plus: 1 -%}
+        {%- if n >= section.settings.limit -%}{%- break -%}{%- endif -%}
+      {%- else -%}
+        {%- for i in (1..4) -%}
+          <article class="gp-card"><div class="gp-card-a"><div class="gp-card-m gp-ph">{{ 'product-1' | placeholder_svg_tag }}</div><div class="gp-card-b"><p class="gp-card-e">Premium AAA</p><h3 class="gp-card-t">Emerald, 5.39 ct</h3><p class="gp-card-s">Zambia · Cushion</p></div></div></article>
+        {%- endfor -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "GP product rail",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "New in" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Just filmed" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "limit", "label": "Products", "min": 4, "max": 16, "step": 1, "default": 8 }
+  ],
+  "presets": [{ "name": "GP product rail" }]
+}
+{% endschema %}

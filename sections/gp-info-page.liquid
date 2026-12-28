@@ -1,0 +1,49 @@
+<section class="gp-sec gp-info-pg">
+  <div class="gp-wrap gp-narrow">
+    <p class="gp-k">{{ section.settings.eyebrow }}</p>
+    <h1 class="gp-h1">{{ section.settings.heading | default: page.title }}</h1>
+    {%- if section.settings.lede != blank -%}<p class="gp-lede">{{ section.settings.lede }}</p>{%- endif -%}
+  </div>
+  <div class="gp-wrap">
+    <ol class="gp-steps">
+      {%- for b in section.blocks -%}
+        <li class="gp-step" {{ b.shopify_attributes }}>
+          <span class="gp-step-n">{{ forloop.index }}</span>
+          <div>
+            <h2 class="gp-h3">{{ b.settings.title }}</h2>
+            <div class="gp-rte">{{ b.settings.text }}</div>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+  <div class="gp-wrap gp-narrow">
+    {%- if page.content != blank -%}<div class="gp-rte gp-info-pg-c">{{ page.content }}</div>{%- endif -%}
+    <div class="gp-hero-b gp-info-pg-cta">
+      {%- if section.settings.button != blank -%}<a class="gp-btn" href="{{ section.settings.url | default: '/collections/gemstones' }}">{{ section.settings.button }}</a>{%- endif -%}
+      {%- if section.settings.show_wa and settings.gp_whatsapp != blank -%}
+        <a class="gp-btn gp-btn-o" href="https://wa.me/{{ settings.gp_whatsapp | remove: '+' | remove: ' ' }}?text={{ section.settings.wa_text | url_encode }}" target="_blank" rel="noopener">WhatsApp a gem specialist</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "GP info page",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "GemsAura" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "lede", "label": "Intro" },
+    { "type": "text", "id": "button", "label": "Button", "default": "Explore the stones" },
+    { "type": "url", "id": "url", "label": "Button link" },
+    { "type": "checkbox", "id": "show_wa", "label": "Show WhatsApp button", "default": true },
+    { "type": "text", "id": "wa_text", "label": "WhatsApp message", "default": "Hello GemsAura, I have a question about a stone." }
+  ],
+  "blocks": [
+    { "type": "step", "name": "Step", "settings": [
+      { "type": "text", "id": "title", "label": "Title" },
+      { "type": "richtext", "id": "text", "label": "Text" }
+    ] }
+  ]
+}
+{% endschema %}

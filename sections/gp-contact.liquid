@@ -1,0 +1,28 @@
+<section class="gp-sec gp-contact">
+  <div class="gp-wrap gp-narrow">
+    <p class="gp-k">Contact</p>
+    <h1 class="gp-h1">{{ page.title | default: 'Talk to us' }}</h1>
+    <p class="gp-lede">{{ section.settings.lede }}</p>
+    {%- if settings.gp_whatsapp != blank -%}
+      <a class="gp-btn gp-contact-wa" href="https://wa.me/{{ settings.gp_whatsapp | remove: '+' | remove: ' ' }}" target="_blank" rel="noopener">WhatsApp a gem specialist</a>
+    {%- endif -%}
+    {%- if page.content != blank -%}<div class="gp-rte">{{ page.content }}</div>{%- endif -%}
+    {%- form 'contact', class: 'gp-cf' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="gp-cf-ok" role="status">Thank you. We will reply soon.</p>
+      {%- else -%}
+        {%- if form.errors -%}<div class="gp-cf-err" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <div class="gp-cf-row">
+          <label class="gp-fld"><span>Name</span><input type="text" name="contact[name]" autocomplete="name" value="{{ form.name }}" required></label>
+          <label class="gp-fld"><span>Email</span><input type="email" name="contact[email]" autocomplete="email" value="{{ form.email }}" required></label>
+        </div>
+        <label class="gp-fld"><span>Phone</span><input type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone }}" placeholder="+971"></label>
+        <label class="gp-fld"><span>Message</span><textarea name="contact[body]" rows="5" required>{{ form.body }}</textarea></label>
+        <button type="submit" class="gp-btn">Send message</button>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+{% schema %}
+{ "name": "GP contact", "settings": [ { "type": "textarea", "id": "lede", "label": "Intro", "default": "Questions about a stone, a setting or a delivery? Write to us, or message a gem specialist on WhatsApp." } ] }
+{% endschema %}

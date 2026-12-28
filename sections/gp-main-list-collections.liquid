@@ -1,0 +1,27 @@
+{%- assign stones = 'emerald,blue-sapphire,yellow-sapphire,ruby,white-sapphire,cat-s-eye,red-coral,opal,pearl,pitambar' | split: ',' -%}
+<section class="gp-sec gp-lc">
+  <div class="gp-wrap">
+    <div class="gp-sec-h">
+      <p class="gp-k">The stones</p>
+      <h1 class="gp-h1">Choose by stone</h1>
+    </div>
+    <div class="gp-lc-g">
+      {%- for s in stones -%}
+        {%- assign c = collections[s] -%}
+        {%- if c.products_count == 0 -%}{%- continue -%}{%- endif -%}
+        {%- assign fp = c.products.first -%}
+        <a class="gp-lc-c" href="{{ c.url }}" style="{% render 'gp-stone', slug: s, field: 'vars' %}">
+          <div class="gp-lc-m">
+            {%- if c.image -%}{{ c.image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 900px) 25vw, 50vw', widths: '400,600,800' }}{%- elsif fp.featured_image -%}{{ fp.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 900px) 25vw, 50vw', widths: '400,600,800', alt: '' }}{%- endif -%}
+          </div>
+          <div class="gp-lc-b">
+            <p class="gp-lc-n">{% render 'gp-stone', slug: s, field: 'name' %}</p>
+            <p class="gp-lc-ar" lang="ar">{% render 'gp-stone', slug: s, field: 'ar' %}</p>
+            <p class="gp-lc-c2">{{ c.products_count }} stones</p>
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}{ "name": "GP all collections" }{% endschema %}

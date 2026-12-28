@@ -1,0 +1,65 @@
+{%- liquid
+  assign film = nil
+  assign hero_p = nil
+  if section.settings.video == blank
+    for p in section.settings.collection.products limit: 24
+      for m in p.media
+        if m.media_type == 'video'
+          assign film = m
+          assign hero_p = p
+          break
+        endif
+      endfor
+      if film
+        break
+      endif
+    endfor
+  endif
+-%}
+<section class="gp-hero">
+  <div class="gp-hero-m">
+    {%- if section.settings.video != blank -%}
+      {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, class: 'gp-hero-v', image_size: '1600x' }}
+    {%- elsif film -%}
+      {{ film | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, class: 'gp-hero-v', image_size: '1600x' }}
+    {%- elsif section.settings.image -%}
+      {{ section.settings.image | image_url: width: 2400 | image_tag: widths: '750,1100,1600,2400', sizes: '100vw', loading: 'eager', fetchpriority: 'high', class: 'gp-hero-v' }}
+    {%- else -%}
+      <div class="gp-hero-ph" aria-hidden="true"></div>
+    {%- endif -%}
+    <div class="gp-hero-sh" aria-hidden="true"></div>
+  </div>
+  <div class="gp-hero-c gp-wrap">
+    <p class="gp-k gp-k-inv">{{ section.settings.eyebrow }}</p>
+    <h1 class="gp-hero-h">{{ section.settings.heading }}</h1>
+    <p class="gp-hero-t">{{ section.settings.text }}</p>
+    <div class="gp-hero-b">
+      {%- if section.settings.b1 != blank -%}<a class="gp-btn gp-btn-inv" href="{{ section.settings.b1_url | default: routes.all_products_collection_url }}">{{ section.settings.b1 }}</a>{%- endif -%}
+      {%- if section.settings.b2 != blank -%}<a class="gp-btn gp-btn-ghost" href="{{ section.settings.b2_url | default: '/pages/private-viewing' }}">{{ section.settings.b2 }}</a>{%- endif -%}
+    </div>
+    {%- if hero_p -%}
+      <a class="gp-hero-cap" href="{{ hero_p.url }}">
+        <span class="gp-hero-dot" aria-hidden="true"></span>
+        On film: {{ hero_p.title | split: '(' | first | remove: 'Certified Natural' | strip }}{% if hero_p.metafields.gem.carat %}, {{ hero_p.metafields.gem.carat }} ct{% endif %}
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "GP hero",
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Film from collection (first stone with a video)" },
+    { "type": "video", "id": "video", "label": "Or upload a hero video" },
+    { "type": "image_picker", "id": "image", "label": "Fallback image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Natural gemstones · UAE" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "One stone. Yours alone." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Natural gemstones, each filmed and certified. You see the exact stone you will wear." },
+    { "type": "text", "id": "b1", "label": "Button 1", "default": "Explore the stones" },
+    { "type": "url", "id": "b1_url", "label": "Button 1 link" },
+    { "type": "text", "id": "b2", "label": "Button 2", "default": "Private viewing" },
+    { "type": "url", "id": "b2_url", "label": "Button 2 link" }
+  ],
+  "presets": [{ "name": "GP hero" }]
+}
+{% endschema %}

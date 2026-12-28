@@ -1,0 +1,54 @@
+{
+  "layout": "gp",
+  "sections": {
+    "main": {
+      "type": "gp-info-page",
+      "settings": {
+        "eyebrow": "Certificates",
+        "heading": "How we certify a stone",
+        "lede": "Every GemsAura stone is tested before it is listed, and travels to you with its own lab report.",
+        "button": "Explore the stones",
+        "wa_text": "Hello GemsAura, I have a question about a certificate."
+      },
+      "blocks": {
+        "c1": {
+          "type": "step",
+          "settings": {
+            "title": "Tested before listing",
+            "text": "<p>Each stone is examined to confirm it is natural and to record its identity, weight and size.</p>"
+          }
+        },
+        "c2": {
+          "type": "step",
+          "settings": {
+            "title": "Filmed as it is",
+            "text": "<p>We photograph the front, back and side and film the stone turning in light. The listing shows that exact stone.</p>"
+          }
+        },
+        "c3": {
+          "type": "step",
+          "settings": {
+            "title": "Report in the case",
+            "text": "<p>The lab report is packed with your stone. Its details match the listing you bought from.</p>"
+          }
+        },
+        "c4": {
+          "type": "step",
+          "settings": {
+            "title": "Ask anything",
+            "text": "<p>Want to see the report before you buy? Message us and we will share it.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

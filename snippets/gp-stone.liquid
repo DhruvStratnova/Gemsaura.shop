@@ -1,0 +1,47 @@
+{%- comment -%}
+  Stone palette and names. Pass slug (e.g. 'emerald') and field: hex | wash | ink | name | ar | words | vars.
+{%- endcomment -%}
+{%- liquid
+  assign s = slug | default: '' | downcase
+  case s
+    when 'emerald'
+      assign d = 'Emerald|زمرد|#2F7A5B|#E6F0EA|#1F5A42|Growth · Clarity · Calm'
+    when 'blue-sapphire'
+      assign d = 'Blue Sapphire|ياقوت أزرق|#2C4A8C|#E5EAF4|#24407A|Focus · Discipline · Depth'
+    when 'yellow-sapphire'
+      assign d = 'Yellow Sapphire|ياقوت أصفر|#C9A227|#F6F0DC|#6E5810|Wisdom · Fortune · Light'
+    when 'white-sapphire'
+      assign d = 'White Sapphire|ياقوت أبيض|#B9BFC9|#F1F2F4|#4A505A|Grace · Ease · Shine'
+    when 'cat-s-eye', 'cats-eye'
+      assign d = "Cat's Eye|عين القط|#8C7A4E|#EFEBE1|#5C5033|Intuition · Protection · Edge"
+    when 'red-coral', 'coral'
+      assign d = 'Red Coral|مرجان|#C0503A|#F6E6E1|#8A3424|Courage · Energy · Drive'
+    when 'opal'
+      assign d = 'Opal|أوبال|#8FA9BF|#EEF2F6|#3F5568|Beauty · Love · Play'
+    when 'pitambar'
+      assign d = 'Pitambar|بيتامبار|#B58A3C|#F4ECDD|#6E5220|Rare · Bicolour · Bold'
+    when 'ruby'
+      assign d = 'Ruby|ياقوت أحمر|#9B1B30|#F5E4E7|#7A1526|Passion · Power · Presence'
+    when 'pearl'
+      assign d = 'Pearl|لؤلؤ|#BDB3A3|#F4F1EC|#5F574B|Serenity · Grace · Light'
+    else
+      assign d = 'Gemstone|حجر كريم|#141414|#F1EFEA|#141414|Natural · Certified · Yours'
+  endcase
+  assign p = d | split: '|'
+  case field
+    when 'name'
+      echo p[0]
+    when 'ar'
+      echo p[1]
+    when 'hex'
+      echo p[2]
+    when 'wash'
+      echo p[3]
+    when 'ink'
+      echo p[4]
+    when 'words'
+      echo p[5]
+    when 'vars'
+      echo '--st:' | append: p[2] | append: ';--st-wash:' | append: p[3] | append: ';--st-ink:' | append: p[4] | append: ';'
+  endcase
+-%}
