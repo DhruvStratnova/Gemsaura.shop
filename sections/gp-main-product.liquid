@@ -50,7 +50,7 @@
       {%- for m in product.media -%}{%- if m.media_type == 'video' -%}{%- assign has_vid = true -%}{%- endif -%}{%- endfor -%}
       {%- assign url_vid = false -%}
       {%- if has_vid == false and g.video_url != blank -%}{%- assign url_vid = true -%}{%- endif -%}
-      <div class="gp-gal-v" data-gp-gal-track>
+      <div class="gp-gal-v{% if slug != '' %} gp-lg{% endif %}" data-gp-gal-track>
         {%- if url_vid -%}
           <figure class="gp-gal-s">
             <video class="gp-gal-vid" src="{{ g.video_url }}" autoplay muted loop playsinline preload="metadata"{% if product.featured_image %} poster="{{ product.featured_image | image_url: width: 1200 }}"{% endif %}></video>
@@ -78,7 +78,7 @@
       </div>
       {%- assign nmedia = product.media.size -%}{%- if cert -%}{%- assign nmedia = nmedia | minus: 1 -%}{%- endif -%}
       {%- if nmedia > 1 or url_vid -%}
-        <div class="gp-gal-th" role="tablist" aria-label="Media">
+        <div class="gp-gal-th{% if slug != '' %} gp-lg{% endif %}" role="tablist" aria-label="Media">
           {%- if url_vid -%}
             <button type="button" class="gp-gal-t is-on" data-gp-go aria-label="Video">{{ product.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}<span class="gp-play" aria-hidden="true"></span></button>
           {%- endif -%}

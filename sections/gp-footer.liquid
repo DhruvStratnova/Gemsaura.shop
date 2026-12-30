@@ -1,53 +1,71 @@
-{%- assign stones = 'emerald,blue-sapphire,yellow-sapphire,ruby,white-sapphire,cat-s-eye,red-coral,opal,pearl,pitambar' | split: ',' -%}
+{%- liquid
+  assign stones = 'emerald,ruby,blue-sapphire,yellow-sapphire,pearl,white-sapphire,cat-s-eye,red-coral,opal,pitambar' | split: ','
+  assign wa = settings.gp_whatsapp | remove: '+' | remove: ' '
+  assign r = routes.root_url | append: '/' | replace: '//', '/'
+-%}
 <footer class="gp-ft">
   <div class="gp-wrap">
-    <div class="gp-ft-top">
-      <div class="gp-ft-brand">
+    <div class="gp-ft-news">
+      <div>
+        <p class="gp-ft-h">Be the first to see new stones</p>
+        <p class="gp-ft-small">One email when a rare stone arrives. Nothing else.</p>
+      </div>
+      {%- form 'customer', class: 'gp-news' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        {%- if form.posted_successfully? -%}
+          <p class="gp-ft-small">Thank you. You are on the list.</p>
+        {%- else -%}
+          <label class="gp-vh" for="gp-news-e">Email</label>
+          <input id="gp-news-e" type="email" name="contact[email]" placeholder="Your email address" autocomplete="email" required>
+          <button type="submit" class="gp-news-b">Subscribe</button>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+    <div class="gp-ft-cols">
+      <div class="gp-ft-col gp-ft-brand">
         <img class="gp-ft-logo" src="{{ 'ga-logo-white.png' | asset_url }}" alt="{{ shop.name }}" width="180" height="34" loading="lazy">
         <p class="gp-ft-line">{{ section.settings.line }}</p>
-        {%- if settings.gp_whatsapp != blank -%}
-          <a class="gp-btn gp-btn-inv" href="https://wa.me/{{ settings.gp_whatsapp | remove: '+' | remove: ' ' }}" target="_blank" rel="noopener">Talk to a gem specialist</a>
+        {%- if wa != blank -%}
+          <a class="gp-ft-wa" href="https://wa.me/{{ wa }}" target="_blank" rel="noopener">WhatsApp +{{ wa }}</a>
         {%- endif -%}
       </div>
-      <div class="gp-ft-cols">
-        <div class="gp-ft-col">
-          <p class="gp-k">Stones</p>
+      <details class="gp-ft-col" open>
+        <summary class="gp-ft-k">Gemstones</summary>
+        <div class="gp-ft-l">
           {%- for s in stones -%}<a href="{{ routes.collections_url }}/{{ s }}">{% render 'gp-stone', slug: s, field: 'name' %}</a>{%- endfor -%}
         </div>
-        <div class="gp-ft-col">
-          <p class="gp-k">Service</p>
+      </details>
+      <details class="gp-ft-col" open>
+        <summary class="gp-ft-k">Customer care</summary>
+        <div class="gp-ft-l">
           {%- assign m = linklists[section.settings.menu] -%}
           {%- if m.links.size > 0 -%}
             {%- for l in m.links -%}<a href="{{ l.url }}">{{ l.title }}</a>{%- endfor -%}
           {%- else -%}
-            <a href="{{ routes.root_url | append: '/pages/certificates' | replace: '//', '/' }}">Certificates</a>
-            <a href="{{ routes.root_url | append: '/pages/private-viewing' | replace: '//', '/' }}">Private viewing</a>
-            <a href="{{ routes.root_url | append: '/policies/shipping-policy' | replace: '//', '/' }}">Delivery</a>
-            <a href="{{ routes.root_url | append: '/policies/refund-policy' | replace: '//', '/' }}">Returns</a>
-            <a href="{{ routes.root_url | append: '/pages/contact' | replace: '//', '/' }}">Contact</a>
+            <a href="{{ r }}pages/contact">Contact us</a>
+            <a href="{{ r }}pages/shipping-delivery-policy">Delivery</a>
+            <a href="{{ r }}pages/return-refund-policy">Returns and refunds</a>
+            <a href="{{ r }}pages/payment-pricing-policy">Payments</a>
+            <a href="{{ r }}pages/faqs">FAQs</a>
           {%- endif -%}
         </div>
-        <div class="gp-ft-col gp-ft-news">
-          <p class="gp-k">New stones, first</p>
-          <p class="gp-ft-small">One email when a rare stone is filmed. Nothing else.</p>
-          {%- form 'customer', class: 'gp-news' -%}
-            <input type="hidden" name="contact[tags]" value="newsletter">
-            {%- if form.posted_successfully? -%}
-              <p class="gp-ft-small">Thank you. You are on the list.</p>
-            {%- else -%}
-              <label class="gp-vh" for="gp-news-e">Email</label>
-              <input id="gp-news-e" type="email" name="contact[email]" placeholder="Email address" autocomplete="email" required>
-              <button type="submit" class="gp-news-b" aria-label="Subscribe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-            {%- endif -%}
-          {%- endform -%}
+      </details>
+      <details class="gp-ft-col" open>
+        <summary class="gp-ft-k">GemsAura</summary>
+        <div class="gp-ft-l">
+          <a href="{{ r }}pages/certificates">Certification</a>
+          <a href="{{ r }}pages/private-viewing">Private viewing</a>
+          <a href="{{ r }}pages/about-us">About us</a>
+          <a href="{{ r }}pages/privacy-policy">Privacy policy</a>
+          <a href="{{ r }}pages/terms-conditions">Terms and conditions</a>
         </div>
-      </div>
+      </details>
     </div>
     <div class="gp-ft-bot">
       <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }} · United Arab Emirates</p>
-      <div class="gp-ft-pol">
-        {%- for p in shop.policies -%}<a href="{{ p.url }}">{{ p.title }}</a>{%- endfor -%}
-      </div>
+      <ul class="gp-ft-pay" aria-label="Payment methods">
+        <li>VISA</li><li>Mastercard</li><li>Secure checkout</li>
+      </ul>
     </div>
   </div>
 </footer>
@@ -55,8 +73,8 @@
 {
   "name": "GP footer",
   "settings": [
-    { "type": "text", "id": "line", "label": "Brand line", "default": "Natural gemstones, each filmed and certified. You see the exact stone you will wear." },
-    { "type": "link_list", "id": "menu", "label": "Service links" }
+    { "type": "text", "id": "line", "label": "Brand line", "default": "Natural, lab certified gemstones. Every stone filmed, so you see the exact one you will wear." },
+    { "type": "link_list", "id": "menu", "label": "Customer care links" }
   ]
 }
 {% endschema %}

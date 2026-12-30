@@ -1,0 +1,36 @@
+<section class="gp-sp{% if section.settings.flip %} gp-sp-flip{% endif %} gp-sp-{{ section.settings.bg }}" data-gp-reveal>
+  <div class="gp-sp-m">
+    {%- if section.settings.image -%}
+      {{ section.settings.image | image_url: width: 1600 | image_tag: widths: '600,900,1200,1600', sizes: '(min-width: 900px) 50vw, 100vw', loading: 'lazy', alt: '' }}
+    {%- elsif section.settings.asset != blank -%}
+      <img src="{{ section.settings.asset | asset_url }}" alt="" loading="lazy" width="1400" height="1738">
+    {%- endif -%}
+  </div>
+  <div class="gp-sp-c">
+    <div class="gp-sp-in">
+      {%- if section.settings.eyebrow != blank -%}<p class="gp-k">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h2 class="gp-h2">{{ section.settings.heading }}</h2>
+      <div class="gp-sp-t gp-rte">{{ section.settings.text }}</div>
+      {%- if section.settings.link != blank -%}
+        <a class="gp-ul" href="{{ section.settings.url | default: routes.all_products_collection_url }}"{% if section.settings.url contains 'wa.me' %} target="_blank" rel="noopener"{% endif %}>{{ section.settings.link }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "GP image with text",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "asset", "label": "Or theme asset file name" },
+    { "type": "checkbox", "id": "flip", "label": "Image on the right", "default": false },
+    { "type": "select", "id": "bg", "label": "Background", "options": [ { "value": "cream", "label": "Cream" }, { "value": "white", "label": "White" } ], "default": "cream" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Private viewing" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>See your stone on a live video call before you buy.</p>" },
+    { "type": "text", "id": "link", "label": "Link text", "default": "Discover more" },
+    { "type": "url", "id": "url", "label": "Link" }
+  ],
+  "presets": [{ "name": "GP image with text" }]
+}
+{% endschema %}

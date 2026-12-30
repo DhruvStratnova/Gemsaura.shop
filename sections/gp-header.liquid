@@ -1,56 +1,37 @@
 {%- liquid
-  assign stones = 'emerald,blue-sapphire,yellow-sapphire,ruby,white-sapphire,cat-s-eye,red-coral,opal,pearl,pitambar' | split: ','
+  assign stones = 'emerald,ruby,blue-sapphire,yellow-sapphire,pearl,white-sapphire,cat-s-eye,red-coral,opal,pitambar' | split: ','
+  assign main_stones = 'emerald,ruby,blue-sapphire,yellow-sapphire,pearl' | split: ','
   assign nav = linklists[section.settings.menu]
+  assign all_url = routes.collections_url | append: '/' | append: section.settings.all_handle
+  assign wa = settings.gp_whatsapp | remove: '+' | remove: ' '
+  assign msgs = section.settings.bar | split: '|'
 -%}
-{%- if section.settings.bar != blank -%}
-  <div class="gp-bar"><p>{{ section.settings.bar }}</p></div>
-{%- endif -%}
+<div class="gp-bar" data-gp-bar>
+  <div class="gp-bar-t">
+    {%- for m in msgs -%}
+      <p class="gp-bar-m{% if forloop.first %} is-on{% endif %}">{{ m | strip }}</p>
+    {%- endfor -%}
+  </div>
+</div>
 <header class="gp-hd" data-gp-header>
   <div class="gp-hd-in">
     <div class="gp-hd-l">
       <button class="gp-ib gp-hd-menu" type="button" data-gp-open="menu" aria-label="Menu" aria-controls="gp-menu" aria-expanded="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
       </button>
-      <nav class="gp-nav" aria-label="Primary">
-        <div class="gp-nav-i gp-has-mega">
-          <a href="{{ routes.collections_url }}/{{ section.settings.all_handle }}" class="gp-nav-a" aria-haspopup="true">Stones</a>
-          <div class="gp-mega" role="group" aria-label="Stones">
-            <div class="gp-mega-in">
-              <div class="gp-mega-col">
-                <p class="gp-k">Choose by stone</p>
-                <ul class="gp-mega-st">
-                  {%- for s in stones -%}
-                    {%- assign c = collections[s] -%}
-                    <li style="{% render 'gp-stone', slug: s, field: 'vars' %}">
-                      <a href="{{ routes.collections_url }}/{{ s }}">
-                        <span class="gp-sw" aria-hidden="true"></span>
-                        <span class="gp-mega-n">{% render 'gp-stone', slug: s, field: 'name' %}</span>
-                        <span class="gp-mega-ar" lang="ar">{% render 'gp-stone', slug: s, field: 'ar' %}</span>
-                        {%- assign pc = c.products_count | plus: 0 -%}{%- if pc > 0 -%}<span class="gp-mega-c">{{ c.products_count }}</span>{%- endif -%}
-                      </a>
-                    </li>
-                  {%- endfor -%}
-                </ul>
-              </div>
-              <div class="gp-mega-col gp-mega-side">
-                <p class="gp-k">Set it your way</p>
-                <a href="{{ routes.collections_url }}/{{ section.settings.all_handle }}">All stones</a>
-                <a href="{{ routes.collections_url }}/{{ section.settings.all_handle }}/grade-aaa">Premium AAA only</a>
-                <a href="{{ routes.root_url | append: '/pages/certificates' | replace: '//', '/' }}">How we certify</a>
-                <a href="{{ routes.root_url | append: '/pages/private-viewing' | replace: '//', '/' }}">Book a private viewing</a>
-              </div>
-            </div>
-          </div>
-        </div>
-        {%- if nav.links.size > 0 -%}
-          {%- for l in nav.links -%}
-            <div class="gp-nav-i"><a class="gp-nav-a" href="{{ l.url }}"{% if l.active %} aria-current="page"{% endif %}>{{ l.title }}</a></div>
+      <span class="gp-hd-loc"><span class="gp-flag" aria-hidden="true"><i></i><i></i><i></i><i></i></span>UAE · AED</span>
+      {%- if wa != blank -%}
+        <a class="gp-hd-util" href="https://wa.me/{{ wa }}" target="_blank" rel="noopener">Speak to a specialist</a>
+      {%- endif -%}
+      {%- if localization.available_languages.size > 1 -%}
+        {%- form 'localization', class: 'gp-lang' -%}
+          {%- for lang in localization.available_languages -%}
+            {%- unless lang.iso_code == request.locale.iso_code -%}
+              <button class="gp-hd-util gp-lang-b" type="submit" name="locale_code" value="{{ lang.iso_code }}">{{ lang.endonym_name }}</button>
+            {%- endunless -%}
           {%- endfor -%}
-        {%- else -%}
-          <div class="gp-nav-i"><a class="gp-nav-a" href="{{ routes.root_url | append: '/pages/certificates' | replace: '//', '/' }}">Certificates</a></div>
-          <div class="gp-nav-i"><a class="gp-nav-a" href="{{ routes.root_url | append: '/pages/private-viewing' | replace: '//', '/' }}">Private viewing</a></div>
-        {%- endif -%}
-      </nav>
+        {%- endform -%}
+      {%- endif -%}
     </div>
     <a class="gp-logo" href="{{ routes.root_url }}" aria-label="{{ shop.name }}">
       {%- if section.settings.logo -%}
@@ -63,15 +44,6 @@
       <button class="gp-ib" type="button" data-gp-open="search" aria-label="Search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
       </button>
-      {%- if localization.available_languages.size > 1 -%}
-        {%- form 'localization', class: 'gp-lang' -%}
-          {%- for lang in localization.available_languages -%}
-            {%- unless lang.iso_code == request.locale.iso_code -%}
-              <button class="gp-ib gp-lang-b" type="submit" name="locale_code" value="{{ lang.iso_code }}" aria-label="{{ lang.endonym_name }}">{% if lang.iso_code == 'ar' %}ع{% else %}{{ lang.iso_code | upcase }}{% endif %}</button>
-            {%- endunless -%}
-          {%- endfor -%}
-        {%- endform -%}
-      {%- endif -%}
       {%- if shop.customer_accounts_enabled -%}
         <a class="gp-ib gp-hd-acc" href="{{ routes.account_url }}" aria-label="Account">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.6 4.2-5.2 7.5-5.2s6.1 1.6 7.5 5.2"/></svg>
@@ -83,6 +55,52 @@
       </a>
     </div>
   </div>
+  <nav class="gp-nav" aria-label="Primary">
+    <div class="gp-nav-i"><a class="gp-nav-a" href="{{ all_url }}?sort_by=created-descending">New In</a></div>
+    {%- for s in main_stones -%}
+      <div class="gp-nav-i"><a class="gp-nav-a" href="{{ routes.collections_url }}/{{ s }}">{% render 'gp-stone', slug: s, field: 'name' %}</a></div>
+    {%- endfor -%}
+    <div class="gp-nav-i gp-has-mega">
+      <a href="{{ all_url }}" class="gp-nav-a" aria-haspopup="true">All Gemstones</a>
+      <div class="gp-mega" role="group" aria-label="All gemstones">
+        <div class="gp-mega-in">
+          <div class="gp-mega-col">
+            <p class="gp-k">Shop by stone</p>
+            <ul class="gp-mega-st">
+              {%- for s in stones -%}
+                <li style="{% render 'gp-stone', slug: s, field: 'vars' %}">
+                  <a href="{{ routes.collections_url }}/{{ s }}">
+                    <span class="gp-sw" aria-hidden="true"></span>
+                    <span class="gp-mega-n">{% render 'gp-stone', slug: s, field: 'name' %}</span>
+                    <span class="gp-mega-ar" lang="ar">{% render 'gp-stone', slug: s, field: 'ar' %}</span>
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+          <div class="gp-mega-col gp-mega-side">
+            <p class="gp-k">Shop by grade</p>
+            <a href="{{ routes.collections_url }}/premium-aaa">Premium AAA</a>
+            <a href="{{ all_url }}/grade-aa">Premium AA</a>
+            <a href="{{ all_url }}/grade-premium">Premium</a>
+            <a href="{{ all_url }}">View all gemstones</a>
+          </div>
+          <a class="gp-mega-pic" href="{{ routes.collections_url }}/premium-aaa">
+            <img src="{{ 'ga-ls-tile-loose.jpg' | asset_url }}" alt="" loading="lazy" width="600" height="745">
+            <span>The Premium AAA edit</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    {%- if nav.links.size > 0 -%}
+      {%- for l in nav.links -%}
+        <div class="gp-nav-i"><a class="gp-nav-a" href="{{ l.url }}"{% if l.active %} aria-current="page"{% endif %}>{{ l.title }}</a></div>
+      {%- endfor -%}
+    {%- else -%}
+      <div class="gp-nav-i"><a class="gp-nav-a" href="{{ routes.root_url | append: '/pages/certificates' | replace: '//', '/' }}">Certification</a></div>
+      <div class="gp-nav-i"><a class="gp-nav-a" href="{{ routes.root_url | append: '/pages/private-viewing' | replace: '//', '/' }}">Private Viewing</a></div>
+    {%- endif -%}
+  </nav>
 </header>
 
 <div class="gp-dr gp-dr-l" id="gp-menu" data-gp-drawer="menu" hidden>
@@ -93,31 +111,32 @@
       <button class="gp-ib" type="button" data-gp-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="gp-dr-b">
-      <p class="gp-k">Choose by stone</p>
+      <a class="gp-menu-new" href="{{ all_url }}?sort_by=created-descending">New In</a>
+      <p class="gp-k">Shop by stone</p>
       <ul class="gp-menu-st">
         {%- for s in stones -%}
-          {%- assign c = collections[s] -%}
           <li style="{% render 'gp-stone', slug: s, field: 'vars' %}">
             <a href="{{ routes.collections_url }}/{{ s }}">
               <span class="gp-sw" aria-hidden="true"></span>
-              <span class="gp-menu-n">{% render 'gp-stone', slug: s, field: 'name' %}<small lang="ar">{% render 'gp-stone', slug: s, field: 'ar' %}</small></span>
-              {%- assign pc = c.products_count | plus: 0 -%}{%- if pc > 0 -%}<span class="gp-menu-c">{{ c.products_count }}</span>{%- endif -%}
+              <span class="gp-menu-n">{% render 'gp-stone', slug: s, field: 'name' %}</span>
+              <small lang="ar">{% render 'gp-stone', slug: s, field: 'ar' %}</small>
             </a>
           </li>
         {%- endfor -%}
       </ul>
       <div class="gp-menu-links">
-        <a href="{{ routes.collections_url }}/{{ section.settings.all_handle }}">All stones</a>
+        <a href="{{ routes.collections_url }}/premium-aaa">Premium AAA</a>
+        <a href="{{ all_url }}">All gemstones</a>
         {%- if nav.links.size > 0 -%}
           {%- for l in nav.links -%}<a href="{{ l.url }}">{{ l.title }}</a>{%- endfor -%}
         {%- else -%}
-          <a href="{{ routes.root_url | append: '/pages/certificates' | replace: '//', '/' }}">Certificates</a>
+          <a href="{{ routes.root_url | append: '/pages/certificates' | replace: '//', '/' }}">Certification</a>
           <a href="{{ routes.root_url | append: '/pages/private-viewing' | replace: '//', '/' }}">Private viewing</a>
         {%- endif -%}
-        {%- if shop.customer_accounts_enabled -%}<a href="{{ routes.account_url }}">Account</a>{%- endif -%}
+        {%- if shop.customer_accounts_enabled -%}<a href="{{ routes.account_url }}">My account</a>{%- endif -%}
       </div>
-      {%- if settings.gp_whatsapp != blank -%}
-        <a class="gp-btn gp-btn-o gp-btn-w" href="https://wa.me/{{ settings.gp_whatsapp | remove: '+' | remove: ' ' }}" target="_blank" rel="noopener">Talk to a gem specialist</a>
+      {%- if wa != blank -%}
+        <a class="gp-btn gp-btn-o gp-btn-w" href="https://wa.me/{{ wa }}" target="_blank" rel="noopener">Speak to a gem specialist</a>
       {%- endif -%}
     </div>
   </div>
@@ -127,7 +146,7 @@
 {
   "name": "GP header",
   "settings": [
-    { "type": "text", "id": "bar", "label": "Top bar text", "default": "Insured delivery across the UAE · Every stone certified" },
+    { "type": "text", "id": "bar", "label": "Top bar messages (separate with |)", "default": "Insured delivery across the UAE | Every stone lab certified | Private viewing on WhatsApp" },
     { "type": "image_picker", "id": "logo", "label": "Logo" },
     { "type": "link_list", "id": "menu", "label": "Extra menu links" },
     { "type": "text", "id": "all_handle", "label": "All stones collection handle", "default": "gemstones" }

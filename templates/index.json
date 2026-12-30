@@ -1,162 +1,70 @@
 {
   "layout": "gp",
   "sections": {
-    "hero": {
-      "type": "gp-hero",
-      "settings": {
-        "collection": "gemstones"
-      }
+    "slides": {
+      "type": "gp-slides",
+      "blocks": {
+        "s1": { "type": "slide", "settings": { "asset": "ga-ls-hero-emerald.jpg", "pos": 80, "tone": "dark", "eyebrow": "Natural emeralds", "heading": "The Emerald Edit", "text": "Rare green stones from Zambia and Colombia, each one certified.", "link": "Discover emeralds", "url": "shopify://collections/emerald" } },
+        "s2": { "type": "slide", "settings": { "asset": "ga-ls-hero-ruby.jpg", "pos": 75, "tone": "dark", "eyebrow": "Fine rubies", "heading": "Red, Rare, Yours", "text": "Natural rubies, filmed and lab certified.", "link": "Shop rubies", "url": "shopify://collections/ruby" } },
+        "s3": { "type": "slide", "settings": { "asset": "ga-ls-hero-sapphire.jpg", "pos": 70, "tone": "light", "eyebrow": "For him", "heading": "Blue Sapphire", "text": "A classic signet stone, set in silver or kept loose.", "link": "Shop blue sapphires", "url": "shopify://collections/blue-sapphire" } }
+      },
+      "block_order": ["s1", "s2", "s3"],
+      "settings": { "label": "Featured collections" }
     },
     "stones": {
-      "type": "gp-stones",
-      "settings": {}
+      "type": "gp-stonerow",
+      "settings": { "heading": "Shop by Gemstone", "text": "Ten natural stones, every one certified." }
     },
     "new": {
       "type": "gp-products",
-      "settings": {
-        "collection": "gemstones",
-        "eyebrow": "New in",
-        "heading": "Just filmed",
-        "limit": 8
-      }
+      "settings": { "collection": "gemstones", "eyebrow": "The newest stones to arrive in our collection", "heading": "Selection of the Week", "limit": 8 }
     },
-    "promise": {
-      "type": "gp-promise",
+    "ways": {
+      "type": "gp-tiles",
       "blocks": {
-        "p1": {
-          "type": "item",
-          "settings": {
-            "title": "Filmed",
-            "text": "Front, back and video of the exact stone. What you see is what you receive."
-          }
-        },
-        "p2": {
-          "type": "item",
-          "settings": {
-            "title": "Certified",
-            "text": "A lab report travels with every stone, carrying its weight, size and identity."
-          }
-        },
-        "p3": {
-          "type": "item",
-          "settings": {
-            "title": "Natural",
-            "text": "Natural stones only. Origin and grade stated on every listing."
-          }
-        },
-        "p4": {
-          "type": "item",
-          "settings": {
-            "title": "Delivered",
-            "text": "Insured, tracked delivery across the UAE, packed in a GemsAura case."
-          }
-        }
+        "t1": { "type": "tile", "settings": { "asset": "ga-ls-tile-loose.jpg", "title": "Loose Gemstones", "text": "Keep your stone as nature made it", "url": "shopify://collections/gemstones" } },
+        "t2": { "type": "tile", "settings": { "asset": "ga-ls-tile-ring.jpg", "title": "Rings", "text": "Set in silver 925, sized for you", "url": "shopify://collections/gemstones" } },
+        "t3": { "type": "tile", "settings": { "asset": "ga-ls-tile-pendant.jpg", "title": "Pendants", "text": "Worn close, every day", "url": "shopify://collections/gemstones" } }
       },
-      "block_order": [
-        "p1",
-        "p2",
-        "p3",
-        "p4"
-      ],
-      "settings": {}
+      "block_order": ["t1", "t2", "t3"],
+      "settings": { "heading": "Wear It Your Way", "text": "Choose your stone first, then keep it loose or have it set by hand." }
+    },
+    "banner": {
+      "type": "gp-banner",
+      "settings": { "asset": "ga-ls-banner-aaa.jpg", "pos": 75, "tone": "light", "heading": "The Premium AAA Edit", "text": "Our cleanest, most saturated stones.", "link": "Shop Premium AAA", "url": "shopify://collections/premium-aaa" }
     },
     "aaa": {
       "type": "gp-products",
-      "settings": {
-        "collection": "premium-aaa",
-        "eyebrow": "The finest",
-        "heading": "Premium AAA",
-        "limit": 8
-      }
+      "settings": { "collection": "premium-aaa", "eyebrow": "The finest stones we offer", "heading": "Premium AAA", "limit": 8 }
     },
-    "set": {
-      "type": "gp-settings",
+    "viewing": {
+      "type": "gp-split",
+      "settings": { "asset": "ga-ls-edit-viewing.jpg", "flip": false, "bg": "cream", "eyebrow": "By appointment", "heading": "Private Viewing", "text": "<p>See your stone on a live video call with a gem specialist before you buy. We show it in daylight, under the loupe and beside others, so you choose with confidence.</p>", "link": "Book a private viewing", "url": "shopify://pages/private-viewing" }
+    },
+    "trust": {
+      "type": "gp-trustbar",
       "blocks": {
-        "s1": {
-          "type": "card",
-          "settings": {
-            "kind": "loose",
-            "title": "Loose stone",
-            "text": "Keep it as it came from the earth, in its own case."
-          }
-        },
-        "s2": {
-          "type": "card",
-          "settings": {
-            "kind": "ring",
-            "title": "Ring",
-            "text": "Set in a classic ring, sized to your finger."
-          }
-        },
-        "s3": {
-          "type": "card",
-          "settings": {
-            "kind": "pendant",
-            "title": "Pendant",
-            "text": "Set as a pendant to wear close every day."
-          }
-        }
+        "i1": { "type": "item", "settings": { "icon": "gem", "title": "Natural stones", "text": "Origin and grade on every listing" } },
+        "i2": { "type": "item", "settings": { "icon": "cert", "title": "Lab certified", "text": "A report travels with every stone" } },
+        "i3": { "type": "item", "settings": { "icon": "truck", "title": "Insured delivery", "text": "Tracked across the UAE" } },
+        "i4": { "type": "item", "settings": { "icon": "lock", "title": "Secure payment", "text": "Pay safely by card" } }
       },
-      "block_order": [
-        "s1",
-        "s2",
-        "s3"
-      ],
-      "settings": {}
+      "block_order": ["i1", "i2", "i3", "i4"]
     },
-    "view": {
-      "type": "gp-viewing",
-      "settings": {}
+    "pearl": {
+      "type": "gp-split",
+      "settings": { "asset": "ga-ls-tile-pearl.jpg", "flip": true, "bg": "white", "eyebrow": "Timeless", "heading": "Pearls", "text": "<p>Soft lustre, quiet elegance. Pearls chosen one by one, each with its own report.</p>", "link": "Shop pearls", "url": "shopify://collections/pearl" }
     },
     "guides": {
       "type": "gp-guides",
       "blocks": {
-        "g1": {
-          "type": "q",
-          "settings": {
-            "q": "Which stone is right for me?",
-            "a": "<p>Start with the stone you are drawn to, or the one you were advised to wear. If you are unsure, book a private viewing and a gem specialist will walk you through the options.</p>"
-          }
-        },
-        "g2": {
-          "type": "q",
-          "settings": {
-            "q": "What do the grades mean?",
-            "a": "<p>Classic, Premium, Premium AA and Premium AAA describe colour, clarity and lustre. AAA stones are the cleanest and most saturated we offer.</p>"
-          }
-        },
-        "g3": {
-          "type": "q",
-          "settings": {
-            "q": "How is each stone certified?",
-            "a": "<p>Every stone is tested and travels with its own lab report showing its identity, weight and size.</p>"
-          }
-        },
-        "g4": {
-          "type": "q",
-          "settings": {
-            "q": "Carat, size and setting",
-            "a": "<p>Carat is weight. Each listing shows the exact weight of that stone. Choose loose, ring or pendant on the stone's page.</p>"
-          }
-        }
+        "q1": { "type": "q", "settings": { "q": "Which stone is right for me?", "a": "<p>Start with the stone you are drawn to, or the one you were advised to wear. If you are unsure, book a private viewing and a gem specialist will help you choose.</p>" } },
+        "q2": { "type": "q", "settings": { "q": "What do the grades mean?", "a": "<p>Classic, Premium, Premium AA and Premium AAA describe colour, clarity and lustre. AAA stones are the cleanest and most saturated we offer.</p>" } },
+        "q3": { "type": "q", "settings": { "q": "How is each stone certified?", "a": "<p>Every stone is tested and travels with its own lab report showing its identity, weight and size.</p>" } },
+        "q4": { "type": "q", "settings": { "q": "Can I have my stone set?", "a": "<p>Yes. Choose Loose, Ring or Pendant on the stone's page. Rings and pendants are set by hand in silver 925.</p>" } }
       },
-      "block_order": [
-        "g1",
-        "g2",
-        "g3",
-        "g4"
-      ],
-      "settings": {}
+      "block_order": ["q1", "q2", "q3", "q4"]
     }
   },
-  "order": [
-    "hero",
-    "stones",
-    "new",
-    "promise",
-    "aaa",
-    "set",
-    "view",
-    "guides"
-  ]
+  "order": ["slides", "stones", "new", "ways", "banner", "aaa", "viewing", "trust", "pearl", "guides"]
 }

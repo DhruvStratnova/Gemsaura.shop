@@ -1,12 +1,9 @@
 {%- assign c = section.settings.collection -%}
 <section class="gp-sec gp-rail" data-gp-reveal>
   <div class="gp-wrap">
-    <div class="gp-sec-h gp-sec-h-row">
-      <div>
-        <p class="gp-k">{{ section.settings.eyebrow }}</p>
-        <h2 class="gp-h2">{{ section.settings.heading }}</h2>
-      </div>
-      {%- if c -%}<a class="gp-link" href="{{ c.url }}">View all</a>{%- endif -%}
+    <div class="gp-sec-hc">
+      <h2 class="gp-h2">{{ section.settings.heading }}</h2>
+      {%- if section.settings.eyebrow != blank -%}<p class="gp-sec-sub">{{ section.settings.eyebrow }}</p>{%- endif -%}
     </div>
     <div class="gp-rail-t" data-gp-rail>
       {%- assign n = 0 -%}
@@ -23,13 +20,14 @@
         {%- endif -%}
       {%- endfor -%}
     </div>
+    {%- if c -%}<div class="gp-sec-cta"><a class="gp-btn gp-btn-o" href="{{ c.url }}">View all</a></div>{%- endif -%}
   </div>
 </section>
 {% schema %}
 {
   "name": "GP product rail",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "New in" },
+    { "type": "text", "id": "eyebrow", "label": "Sub heading", "default": "New in" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Just filmed" },
     { "type": "collection", "id": "collection", "label": "Collection" },
     { "type": "range", "id": "limit", "label": "Products", "min": 4, "max": 16, "step": 1, "default": 8 }

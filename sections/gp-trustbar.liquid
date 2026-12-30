@@ -1,0 +1,34 @@
+<section class="gp-tb2" data-gp-reveal>
+  <div class="gp-wrap">
+    <ul class="gp-tb2-g">
+      {%- for b in section.blocks -%}
+        <li class="gp-tb2-i" {{ b.shopify_attributes }}>
+          <span class="gp-tb2-ic" aria-hidden="true">
+            {%- case b.settings.icon -%}
+              {%- when 'cert' -%}<svg viewBox="0 0 32 32"><path d="M9 4h10l5 5v19H9z"/><path d="M19 4v5h5M13 15h7M13 20h7"/></svg>
+              {%- when 'truck' -%}<svg viewBox="0 0 32 32"><path d="M3 9h16v13H3zM19 13h5l4 4v5h-9"/><circle cx="8" cy="23.5" r="2.5"/><circle cx="23" cy="23.5" r="2.5"/></svg>
+              {%- when 'video' -%}<svg viewBox="0 0 32 32"><rect x="4" y="9" width="17" height="14" rx="2"/><path d="m21 14 7-4v12l-7-4"/></svg>
+              {%- when 'lock' -%}<svg viewBox="0 0 32 32"><rect x="7" y="14" width="18" height="13" rx="2"/><path d="M11 14v-3a5 5 0 0 1 10 0v3"/></svg>
+              {%- else -%}<svg viewBox="0 0 32 32"><path d="M10 6h12l5 7-11 13L5 13z"/><path d="M5 13h22M13 6l3 7 3-7M16 26l-3-13M16 26l3-13"/></svg>
+            {%- endcase -%}
+          </span>
+          <span class="gp-tb2-t">{{ b.settings.title }}</span>
+          <span class="gp-tb2-d">{{ b.settings.text }}</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "GP trust strip",
+  "blocks": [
+    { "type": "item", "name": "Item", "settings": [
+      { "type": "select", "id": "icon", "label": "Icon", "options": [ { "value": "gem", "label": "Gem" }, { "value": "cert", "label": "Certificate" }, { "value": "truck", "label": "Delivery" }, { "value": "video", "label": "Video" }, { "value": "lock", "label": "Secure" } ], "default": "gem" },
+      { "type": "text", "id": "title", "label": "Title", "default": "Natural stones" },
+      { "type": "text", "id": "text", "label": "Text" }
+    ] }
+  ],
+  "presets": [{ "name": "GP trust strip" }]
+}
+{% endschema %}
