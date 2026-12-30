@@ -26,11 +26,11 @@
             <h3 class="gp-stp-n">{% render 'gp-stone', slug: s, field: 'name' %}</h3>
             <p class="gp-stp-w">{% render 'gp-stone', slug: s, field: 'words' %}</p>
             <a class="gp-btn" href="{{ routes.collections_url }}/{{ s }}">
-              {%- if c.products_count > 0 -%}See {{ c.products_count }} stones{%- else -%}See the stones{%- endif -%}
+              {%- assign pc = c.products_count | plus: 0 -%}{%- if pc > 0 -%}See {{ c.products_count }} stones{%- else -%}See the stones{%- endif -%}
             </a>
           </div>
           <div class="gp-stp-m">
-            {%- if c.image -%}
+            {%- if c.image != blank -%}
               {{ c.image | image_url: width: 1200 | image_tag: widths: '500,800,1200', sizes: '(min-width: 900px) 50vw, 100vw', loading: 'lazy' }}
             {%- elsif fp.featured_image -%}
               {{ fp.featured_image | image_url: width: 1200 | image_tag: widths: '500,800,1200', sizes: '(min-width: 900px) 50vw, 100vw', loading: 'lazy', alt: fp.title }}

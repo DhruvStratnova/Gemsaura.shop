@@ -8,11 +8,11 @@
     <div class="gp-lc-g">
       {%- for s in stones -%}
         {%- assign c = collections[s] -%}
-        {%- if c.products_count == 0 -%}{%- continue -%}{%- endif -%}
+        {%- assign pc = c.products_count | plus: 0 -%}{%- if pc == 0 -%}{%- continue -%}{%- endif -%}
         {%- assign fp = c.products.first -%}
         <a class="gp-lc-c" href="{{ c.url }}" style="{% render 'gp-stone', slug: s, field: 'vars' %}">
           <div class="gp-lc-m">
-            {%- if c.image -%}{{ c.image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 900px) 25vw, 50vw', widths: '400,600,800' }}{%- elsif fp.featured_image -%}{{ fp.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 900px) 25vw, 50vw', widths: '400,600,800', alt: '' }}{%- endif -%}
+            {%- if c.image != blank -%}{{ c.image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 900px) 25vw, 50vw', widths: '400,600,800' }}{%- elsif fp.featured_image -%}{{ fp.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 900px) 25vw, 50vw', widths: '400,600,800', alt: '' }}{%- endif -%}
           </div>
           <div class="gp-lc-b">
             <p class="gp-lc-n">{% render 'gp-stone', slug: s, field: 'name' %}</p>

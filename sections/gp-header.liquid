@@ -26,7 +26,7 @@
                         <span class="gp-sw" aria-hidden="true"></span>
                         <span class="gp-mega-n">{% render 'gp-stone', slug: s, field: 'name' %}</span>
                         <span class="gp-mega-ar" lang="ar">{% render 'gp-stone', slug: s, field: 'ar' %}</span>
-                        {%- if c.products_count > 0 -%}<span class="gp-mega-c">{{ c.products_count }}</span>{%- endif -%}
+                        {%- assign pc = c.products_count | plus: 0 -%}{%- if pc > 0 -%}<span class="gp-mega-c">{{ c.products_count }}</span>{%- endif -%}
                       </a>
                     </li>
                   {%- endfor -%}
@@ -101,7 +101,7 @@
             <a href="{{ routes.collections_url }}/{{ s }}">
               <span class="gp-sw" aria-hidden="true"></span>
               <span class="gp-menu-n">{% render 'gp-stone', slug: s, field: 'name' %}<small lang="ar">{% render 'gp-stone', slug: s, field: 'ar' %}</small></span>
-              {%- if c.products_count > 0 -%}<span class="gp-menu-c">{{ c.products_count }}</span>{%- endif -%}
+              {%- assign pc = c.products_count | plus: 0 -%}{%- if pc > 0 -%}<span class="gp-menu-c">{{ c.products_count }}</span>{%- endif -%}
             </a>
           </li>
         {%- endfor -%}
