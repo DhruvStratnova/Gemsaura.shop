@@ -158,6 +158,31 @@
     }).catch(function () { if (btn) btn.classList.remove('is-busy'); toast('Could not add this stone'); });
   }
 
+  /* AstroAura rails: add to cart, arrows, tabs */
+  document.addEventListener('submit', function (e) {
+    var f = e.target.closest && e.target.closest('form[data-aa-rd-cart]'); if (!f) return;
+    e.preventDefault(); addToCart(+f.querySelector('[name=id]').value, f.querySelector('.add'));
+  });
+  $$('.aa .sbtn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.closest('.fb').querySelector('.sld'), c = t.querySelector('.pcard');
+      var step = (c ? c.getBoundingClientRect().width : 272) + (parseFloat(getComputedStyle(t).columnGap) || 10);
+      t.scrollBy({ left: b.classList.contains('snext') ? step * 2 : -step * 2, behavior: 'smooth' });
+    });
+  });
+  $$('section.aa[id^="aast-"]').forEach(function (root) {
+    if (root.dataset.init) return; root.dataset.init = 1;
+    var tabs = root.querySelectorAll('.aast-tab'), panels = root.querySelectorAll('.aast-panel');
+    function pick(i) {
+      tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1; });
+      panels.forEach(function (pn, k) { pn.hidden = k !== i; var tpl = k === i && pn.querySelector('template[data-aast-cards]'); if (tpl) tpl.replaceWith(tpl.content); });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { pick(i); });
+      t.addEventListener('keydown', function (e) { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; var n = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length; pick(n); tabs[n].focus(); });
+    });
+  });
+
   /* Product page */
   var pdp = $('[data-gp-pdp]');
   if (pdp) {

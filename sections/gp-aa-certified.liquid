@@ -1,0 +1,23 @@
+<section class="aa sec aa-cert-sec"><div class="wrap">
+  <div class="cert">
+    <div>
+      <h3>{{ section.settings.heading }}</h3>
+      <p>{{ section.settings.text }}</p>
+      <ul>
+        {%- for block in section.blocks -%}<li {{ block.shopify_attributes }}>{% render 'gp-aa-icon', name: 'check' %} {{ block.settings.text }}</li>{%- endfor -%}
+      </ul>
+      {%- if section.settings.btn_label != blank -%}<a class="btn" href="{{ section.settings.btn_url | default: '/pages/certificates' }}">{{ section.settings.btn_label }} {% render 'gp-aa-icon', name: 'arrow-right' %}</a>{%- endif -%}
+    </div>
+    <div class="frame"><span class="seal">{% render 'gp-aa-icon', name: 'check' %} {{ section.settings.seal }}</span><img loading="lazy" width="1100" height="1100" src="{{ 'ga-purity-gems.jpg' | asset_url }}" alt="Certified natural gemstones"></div>
+  </div>
+</div></section>
+{% schema %}
+{"name":"AA certified","max_blocks":5,"settings":[
+  {"type":"text","id":"heading","label":"Heading","default":"Certified Gems, Verified Trust"},
+  {"type":"textarea","id":"text","label":"Text"},
+  {"type":"text","id":"btn_label","label":"Button label"},
+  {"type":"url","id":"btn_url","label":"Button link"},
+  {"type":"text","id":"seal","label":"Seal label","default":"Lab tested"}
+],"blocks":[{"type":"point","name":"Point","settings":[{"type":"text","id":"text","label":"Text"}]}],
+"presets":[{"name":"AA certified"}]}
+{% endschema %}

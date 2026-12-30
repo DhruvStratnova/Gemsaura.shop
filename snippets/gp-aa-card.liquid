@@ -1,0 +1,55 @@
+{%- comment -%} AstroAura rail card (.pcard), ported from AstroAura snippets/aa-rd-card.liquid. Params: product {%- endcomment -%}
+{%- liquid
+  assign p = product
+  assign price = p.price
+  assign cprice = 0
+  for v in p.variants
+    if v.price == price and v.compare_at_price > cprice
+      assign cprice = v.compare_at_price
+    endif
+  endfor
+  assign off = 0
+  if cprice > price
+    assign off = cprice | minus: price | times: 100.0 | divided_by: cprice | round
+  endif
+  assign label = ''
+  if p.available == false
+    assign label = 'Sold Out'
+  else
+    for t in p.tags
+      case t
+        when 'grade-aaa'
+          assign label = 'Premium AAA'
+        when 'grade-aa'
+          assign label = 'Premium AA'
+        when 'grade-premium'
+          assign label = 'Premium'
+        when 'grade-medium'
+          assign label = 'Medium'
+      endcase
+    endfor
+  endif
+-%}
+<article class="pcard">
+  <div class="media">
+    <a href="{{ p.url }}" class="media__link" aria-label="{{ p.title | escape }}">
+      {%- if label != '' -%}<span class="badge aa-m-tag aa-m-tag--grade">{{ label }}</span>{%- endif -%}
+      {%- if p.featured_media -%}{{ p.featured_media | image_url: width: 600 | image_tag: loading: 'lazy', decoding: 'async', widths: '165,200,300,440,600', width: 600, height: 600, sizes: '(max-width: 749px) 45vw, 272px', alt: '' }}{%- endif -%}
+    </a>
+  </div>
+  <div class="body">
+    <div class="nm"><a href="{{ p.url }}">{{ p.title }}</a></div>
+    <div class="price-row">
+      <span class="price">{{ price | money_without_trailing_zeros }}</span>
+      {%- if cprice > price -%}<span class="was">{{ cprice | money_without_trailing_zeros }}</span><span class="pct">{{ off }}% off</span>{%- endif -%}
+    </div>
+    {%- if p.available -%}
+      <form class="aa-rd-form" data-aa-rd-cart action="{{ routes.cart_add_url }}" method="post">
+        <input type="hidden" name="id" value="{{ p.selected_or_first_available_variant.id }}">
+        <button type="submit" class="add">Add to cart</button>
+      </form>
+    {%- else -%}
+      <span class="add add--sold">Sold out</span>
+    {%- endif -%}
+  </div>
+</article>
