@@ -18,6 +18,7 @@
     </style>
     {{ 'gp.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'gp.js' | asset_url }}" defer></script>
+    <script src="{{ 'gemsaura-rzp.js' | asset_url }}" defer></script>
     <script>
       window.GP = {
         money: {{ shop.money_format | json }},

@@ -20,7 +20,7 @@ body.gp.gp-lock{ overflow:hidden; }
 :where(.gp) img,:where(.gp) video,:where(.gp) svg{ display:block; max-width:100%; }
 :where(.gp) img,:where(.gp) video{ height:auto; }
 .gp a{ color:inherit; text-decoration:none; }
-.gp button{ font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+:where(.gp) button{ font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
 .gp h1,.gp h2,.gp h3,.gp p,.gp ol,.gp ul,.gp dl,.gp dd,.gp figure,.gp fieldset{ margin:0; padding:0; }
 .gp ol,.gp ul{ list-style:none; }
 .gp fieldset{ border:0; min-width:0; }
