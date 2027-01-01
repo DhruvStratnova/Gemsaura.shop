@@ -53,35 +53,18 @@
         "label": "Featured collections"
       }
     },
-    "top": {
+    "gems": {
       "type": "gp-aa-rail",
       "blocks": {
-        "b1": {
+        "aaa": {
           "type": "tab",
           "settings": {
-            "label": "",
+            "label": "Premium AAA",
             "collection": "premium-aaa",
             "count": 24,
             "view_label": "View all Premium AAA"
           }
-        }
-      },
-      "block_order": [
-        "b1"
-      ],
-      "settings": {
-        "heading": "Premium AAA Gemstones"
-      }
-    },
-    "stones": {
-      "type": "gp-aa-stones",
-      "settings": {
-        "heading": "Shop by Gemstone"
-      }
-    },
-    "gems": {
-      "type": "gp-aa-rail",
-      "blocks": {
+        },
         "t1": {
           "type": "tab",
           "settings": {
@@ -138,6 +121,7 @@
         }
       },
       "block_order": [
+        "aaa",
         "t1",
         "t2",
         "t3",
@@ -146,7 +130,7 @@
         "t6"
       ],
       "settings": {
-        "heading": "Gemstones"
+        "heading": "Certified stones, ready to ship"
       }
     },
     "certified": {
@@ -238,14 +222,43 @@
         "whatsapp_number": "",
         "whatsapp_text": "Hi GemsAura, I have a question"
       }
+    },
+    "trust": {
+      "type": "gp-aa-trust",
+      "settings": {}
+    },
+    "planets": {
+      "type": "gp-aa-planets",
+      "settings": {
+        "eyebrow": "The nine planets",
+        "heading": "Find your stone by planet"
+      }
+    },
+    "purpose": {
+      "type": "gp-aa-purpose",
+      "settings": {
+        "eyebrow": "Shop by intention",
+        "heading": "What do you want the stone to do?"
+      }
+    },
+    "consult": {
+      "type": "gp-aa-consult",
+      "settings": {}
+    },
+    "steps": {
+      "type": "gp-aa-steps",
+      "settings": {}
     }
   },
   "order": [
     "slides",
-    "top",
-    "stones",
+    "trust",
+    "planets",
     "gems",
+    "purpose",
+    "consult",
     "certified",
+    "steps",
     "faq"
   ]
 }

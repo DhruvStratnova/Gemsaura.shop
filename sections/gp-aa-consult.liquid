@@ -1,0 +1,32 @@
+{%- assign wa = settings.gp_whatsapp | default: '919311192978' | remove: '+' | remove: ' ' -%}
+{%- capture msg -%}Hello GemsAura, I would like help choosing a gemstone. My date, time and place of birth are: {%- endcapture -%}
+<section class="aa sec hx-co"><div class="wrap">
+  <div class="hx-co-c">
+    <div class="hx-co-t">
+      <p class="hx-eb hx-eb--l">{{ section.settings.eyebrow }}</p>
+      <h2>{{ section.settings.heading }}</h2>
+      <p class="hx-co-s">{{ section.settings.text }}</p>
+      <ol class="hx-co-st">
+        <li><b>01</b><span>Send your date, time and place of birth</span></li>
+        <li><b>02</b><span>A specialist reads your chart</span></li>
+        <li><b>03</b><span>Get the stone, weight and finger that suit you</span></li>
+      </ol>
+      <a class="hx-co-b" href="https://wa.me/{{ wa }}?text={{ msg | url_encode }}" target="_blank" rel="noopener">{% render 'gp-aa-icon', name: 'chat' %}<span>Chat on WhatsApp</span></a>
+    </div>
+    <div class="hx-co-im">
+      {%- if section.settings.image -%}
+        {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(max-width: 749px) 100vw, 640px', alt: '' }}
+      {%- else -%}
+        <img src="{{ 'ga-ls-edit-viewing.jpg' | asset_img_url: '1400x' }}" alt="" loading="lazy" width="1400" height="933">
+      {%- endif -%}
+    </div>
+  </div>
+</div></section>
+{% schema %}
+{"name":"Home consult","settings":[
+  {"type":"text","id":"eyebrow","label":"Eyebrow","default":"Not sure which stone?"},
+  {"type":"text","id":"heading","label":"Heading","default":"Let a specialist read your chart"},
+  {"type":"textarea","id":"text","label":"Text","default":"Your stone should follow your birth chart, not a guess. Message us your birth details and we will tell you which gemstone suits you, how heavy it should be and how to wear it."},
+  {"type":"image_picker","id":"image","label":"Image"}
+],"presets":[{"name":"Home consult"}]}
+{% endschema %}

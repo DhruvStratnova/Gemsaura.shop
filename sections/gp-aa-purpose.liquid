@@ -1,0 +1,28 @@
+{%- assign rows = 'Career and authority|For recognition, leadership and steady progress at work.|ruby:Ruby;blue-sapphire:Blue Sapphire~Wealth and wisdom|For prosperity, good judgement and blessings in the home.|yellow-sapphire:Yellow Sapphire;pitambar:Pitambar~Business and communication|For sharp thinking, trade and speaking with confidence.|emerald:Emerald~Love and harmony|For relationships, beauty and a calmer mind.|opal:Opal;white-sapphire:White Sapphire;pearl:Pearl' | split: '~' -%}
+<section class="aa sec hx-pu"><div class="wrap">
+  <div class="sh"><p class="hx-eb">{{ section.settings.eyebrow }}</p><h2>{{ section.settings.heading }}</h2></div>
+  <div class="hx-pu-g">
+    {%- for r in rows -%}
+      {%- assign x = r | split: '|' -%}
+      {%- assign st = x[2] | split: ';' -%}
+      {%- assign lead = st.first | split: ':' -%}
+      <div class="hx-pu-c">
+        <a class="hx-pu-im" href="{{ routes.collections_url }}/{{ lead[0] }}" aria-label="{{ x[0] }}">
+          {%- assign f = 'ga-st-' | append: lead[0] | append: '.jpg' -%}
+          <img src="{{ f | asset_img_url: '800x' }}" alt="" loading="lazy" width="800" height="447">
+        </a>
+        <h3>{{ x[0] }}</h3>
+        <p>{{ x[1] }}</p>
+        <div class="hx-pu-ch">
+          {%- for s in st -%}{%- assign y = s | split: ':' -%}<a href="{{ routes.collections_url }}/{{ y[0] }}">{{ y[1] }}</a>{%- endfor -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</div></section>
+{% schema %}
+{"name":"Home shop by intention","settings":[
+  {"type":"text","id":"eyebrow","label":"Eyebrow","default":"Shop by intention"},
+  {"type":"text","id":"heading","label":"Heading","default":"What do you want the stone to do?"}
+],"presets":[{"name":"Home shop by intention"}]}
+{% endschema %}
