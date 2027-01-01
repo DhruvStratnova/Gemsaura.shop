@@ -39,17 +39,11 @@
   </div>
   <div class="body">
     <div class="nm"><a href="{{ p.url }}">{{ p.title }}</a></div>
+    {%- assign ratti = p.metafields.gem.ratti.value -%}
+    {%- if ratti != blank -%}<div class="meta">{{ ratti }} ratti</div>{%- endif -%}
     <div class="price-row">
       <span class="price">{{ price | money_without_trailing_zeros }}</span>
       {%- if cprice > price -%}<span class="was">{{ cprice | money_without_trailing_zeros }}</span><span class="pct">{{ off }}% off</span>{%- endif -%}
     </div>
-    {%- if p.available -%}
-      <form class="aa-rd-form" data-aa-rd-cart action="{{ routes.cart_add_url }}" method="post">
-        <input type="hidden" name="id" value="{{ p.selected_or_first_available_variant.id }}">
-        <button type="submit" class="add">Add to cart</button>
-      </form>
-    {%- else -%}
-      <span class="add add--sold">Sold out</span>
-    {%- endif -%}
   </div>
 </article>

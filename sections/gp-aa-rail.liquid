@@ -1,11 +1,20 @@
 {%- comment -%} AstroAura product rail (aa-rd-slider port). With tab blocks it becomes the tabbed rail (aa-rd-slider-tabs port). {%- endcomment -%}
 <section class="aa sec sec--slider" id="aast-{{ section.id }}">
   <div class="wrap">
-    {%- if section.settings.heading != blank -%}<div class="sh"><h2>{{ section.settings.heading }}</h2></div>{%- endif -%}
+    {%- assign first = section.blocks.first -%}
+    {%- assign fcoll = collections[first.settings.collection] -%}
+    <div class="sh sh--row">
+      <h2>{{ section.settings.heading }}</h2>
+      <div class="sh-act">
+        {%- if first.settings.view_label != blank -%}<a class="vall" href="{{ fcoll.url }}" data-aast-vall>View all</a>{%- endif -%}
+        <button type="button" class="sbtn sprev" aria-label="Previous">{% render 'gp-aa-icon', name: 'caret-left' %}</button>
+        <button type="button" class="sbtn snext" aria-label="Next">{% render 'gp-aa-icon', name: 'caret-right' %}</button>
+      </div>
+    </div>
     {%- if section.blocks.size > 1 -%}
       <div class="aast-tabs" role="tablist">
         {%- for block in section.blocks -%}
-          <button type="button" class="aast-tab" role="tab" id="aast-t-{{ block.id }}" aria-controls="aast-p-{{ block.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" {% unless forloop.first %}tabindex="-1"{% endunless %} {{ block.shopify_attributes }}>{{ block.settings.label | default: collections[block.settings.collection].title }}</button>
+          <button type="button" class="aast-tab" role="tab" id="aast-t-{{ block.id }}" aria-controls="aast-p-{{ block.id }}" data-url="{{ collections[block.settings.collection].url }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" {% unless forloop.first %}tabindex="-1"{% endunless %} {{ block.shopify_attributes }}>{{ block.settings.label | default: collections[block.settings.collection].title }}</button>
         {%- endfor -%}
       </div>
     {%- endif -%}
@@ -18,8 +27,6 @@
     -%}
     <div class="aast-panel" role="tabpanel" id="aast-p-{{ block.id }}" aria-labelledby="aast-t-{{ block.id }}" {% unless forloop.first %}hidden{% endunless %}>
       <div class="fb">
-        <div class="sbtn sprev" role="button" aria-label="Previous">{% render 'gp-aa-icon', name: 'caret-left' %}</div>
-        <div class="sbtn snext" role="button" aria-label="Next">{% render 'gp-aa-icon', name: 'caret-right' %}</div>
         <div class="sld">
           {%- unless forloop.first -%}<template data-aast-cards>{%- endunless -%}
           {%- for product in coll.products -%}
@@ -30,9 +37,6 @@
           {%- unless forloop.first -%}</template>{%- endunless -%}
         </div>
       </div>
-      {%- if block.settings.view_label != blank -%}
-        <div class="view-wrap"><a class="btn" href="{{ coll.url }}">{{ block.settings.view_label }} {% render 'gp-aa-icon', name: 'arrow-right' %}</a></div>
-      {%- endif -%}
     </div>
   {%- endfor -%}
 </section>
